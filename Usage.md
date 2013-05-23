@@ -1,0 +1,1 @@
+Here how vFeed should be used (called from your programs or from cmd line)
