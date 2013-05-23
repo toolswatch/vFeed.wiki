@@ -1,1 +1,1 @@
-vFeed methods 
+vFeed module structure should be explained here
