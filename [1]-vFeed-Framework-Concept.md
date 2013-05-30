@@ -31,12 +31,12 @@ Similarly, any vendor/standard/tool that crosslinks its ID reference with CVEs c
 ===
 
 * Security standards
-** CVE (http://cve.mitre.org)
-** CWE (http://cwe.mitre.org)
-** CPE (http://cpe.mitre.org) 
-** OVAL (http://oval.mitre.org) 
-** CAPEC (http://capec.mitre.org) 
-** CVSS (http://www.first.org/cvss) 
+* * CVE (http://cve.mitre.org)
+* * CWE (http://cwe.mitre.org)
+* * CPE (http://cpe.mitre.org) 
+* * OVAL (http://oval.mitre.org) 
+* * CAPEC (http://capec.mitre.org) 
+* * CVSS (http://www.first.org/cvss) 
 * Vulnerability Assessment & Exploitation IDs 
 ** OVAL IDs
 ** Nessus IDs
