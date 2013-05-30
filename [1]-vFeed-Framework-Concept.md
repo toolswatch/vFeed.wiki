@@ -31,29 +31,29 @@ Similarly, any vendor/standard/tool that crosslinks its ID reference with CVEs c
 ===
 
 - Security standards
-   * CVE (http://cve.mitre.org)
-**CWE (http://cwe.mitre.org)
-* * CPE (http://cpe.mitre.org) 
-* * OVAL (http://oval.mitre.org) 
-* * CAPEC (http://capec.mitre.org) 
-* * CVSS (http://www.first.org/cvss) 
+   * CVE [Common Vulnerabilities and Exposures](http://cve.mitre.org)
+   * CWE [Common Weakness Enumeration](http://cwe.mitre.org)
+   * CPE [Common Platform Enumeration](http://cpe.mitre.org) 
+   * OVAL [Open Vulnerability and Assessment Language](http://oval.mitre.org) 
+   * CAPEC [Common Attack Pattern Enumeration and Classification](http://capec.mitre.org) 
+   * CVSS [Common Vulnerability Scoring System](http://www.first.org/cvss) 
 * Vulnerability Assessment & Exploitation IDs 
-** OVAL IDs
-** Nessus IDs
-** Metasploit Exploits (in progress)
-** Exploit Database IDs
-** Milw0rm IDs (in progress)
-** Saint Corporation Exploits IDs (in progress)
+   * OVAL IDs
+   * Nessus IDs
+   * Metasploit Exploits (in progress)
+   * Exploit Database IDs
+   * Milw0rm IDs (in progress)
+   * Saint Corporation Exploits IDs (in progress)
 * Vendors Security Alerts 
-** Microsoft MS (available)
-** Microsoft KB (available)
-** SUSE IDs (available)
-** IBM AIX APARs (available)
-** Debian (in progress)
-** Mandriva (in progress)
-** Redhat (available and improvement in progress through OVAL IDs to extend coverage)
-** Cisco (in progress)
-** Sun (in progress)
-** Gentoo (in progress)
-** Apple (in progress)
-** And many other surprises to be announced in time.
+   * Microsoft MS (available)
+   * Microsoft KB (available)
+   * SUSE IDs (available)
+   * IBM AIX APARs (available)
+   * Debian (in progress)
+   * Mandriva (in progress)
+   * Redhat (available and improvement in progress through OVAL IDs to extend coverage)
+   * Cisco (in progress)
+   * Sun (in progress)
+   * Gentoo (in progress)
+   * Apple (in progress)
+   * And many other surprises to be announced in time.
