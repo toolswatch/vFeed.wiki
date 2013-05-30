@@ -57,3 +57,9 @@ Similarly, any vendor/standard/tool that crosslinks its ID reference with CVEs c
    * Gentoo (in progress)
    * Apple (in progress)
    * And many other surprises to be announced in time.
+
+### vFeed XML-based exportable output
+===
+The XML-based output is the flagship and the "raison d'être" of the vFeed project. The vocabulary syntax is easy to understand by human & systems.
+
+Here is a vFeed XML sample output of [CVE-2008-1447] (http://www.toolswatch.org/vfeed/CVE_2008_1447.xml)
