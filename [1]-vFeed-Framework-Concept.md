@@ -26,3 +26,34 @@ Similarly, any vendor/standard/tool that crosslinks its ID reference with CVEs c
 * Support correlation with 3rd party security references (CVSS, OSVDB, OVAL…)
 * Extended to support correlation with security assessment and patch vendors (Nessus, Exploit-DB, Redhat, Microsoft..)
 * Simple & ready-to-use Python module with more than 15 methods
+
+### vFeed supported Security standards & third-party references
+===
+
+* Security standards
+** CVE (http://cve.mitre.org)
+** CWE (http://cwe.mitre.org)
+** CPE (http://cpe.mitre.org) 
+** OVAL (http://oval.mitre.org) 
+** CAPEC (http://capec.mitre.org) 
+** CVSS (http://www.first.org/cvss) 
+* Vulnerability Assessment & Exploitation IDs 
+** OVAL IDs
+** Nessus IDs
+** Metasploit Exploits (in progress)
+** Exploit Database IDs
+** Milw0rm IDs (in progress)
+** Saint Corporation Exploits IDs (in progress)
+* Vendors Security Alerts 
+** Microsoft MS (available)
+** Microsoft KB (available)
+** SUSE IDs (available)
+** IBM AIX APARs (available)
+** Debian (in progress)
+** Mandriva (in progress)
+** Redhat (available and improvement in progress through OVAL IDs to extend coverage)
+** Cisco (in progress)
+** Sun (in progress)
+** Gentoo (in progress)
+** Apple (in progress)
+** And many other surprises to be announced in time.
