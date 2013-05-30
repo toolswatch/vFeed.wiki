@@ -30,8 +30,8 @@ Similarly, any vendor/standard/tool that crosslinks its ID reference with CVEs c
 ### vFeed supported Security standards & third-party references
 ===
 
-* Security standards
-**CVE (http://cve.mitre.org)
+- Security standards
+   * CVE (http://cve.mitre.org)
 **CWE (http://cwe.mitre.org)
 * * CPE (http://cpe.mitre.org) 
 * * OVAL (http://oval.mitre.org) 
