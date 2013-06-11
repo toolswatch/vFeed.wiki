@@ -19,12 +19,13 @@ With the version beta 0.3.x, 2 new classes are introduced:
 ### vFeed is tested/working on the following platforms:
 ===
 * MAC OS X 10.6 and above
+* Microsoft Windows XP with portable python 2.7.5
 * [Kali Linux](http://www.kali.org/)
 * [BackTrack](http://www.backtrack-linux.org)
 * [Ubuntu 12.04 LTS](http://www.ubuntu.com/‎)
 * [PwnPad official ](http://pwnieexpress.com/products/pwnpad) and [Pwnpad Community] (http://www.toolswatch.org/2013/05/installing-my-own-pwnpad-community-for-fun-and-for-less-than-300/)
 
-> Nota: if you have succeeded to make vFeed running without trouble in other OS than the listed above, please let me know at `hacker at toolswatch dot org`
+> Nota: if you have succeeded to make vFeed running without trouble in other OS than the listed above, please let me know at `hacker at toolswatch dot org` or open ticket (use enhancement label)
 
 ### Invoking as API
 ===
