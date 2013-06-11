@@ -13,8 +13,8 @@ The following sample scripts will highlight the way you should use vFeedApi libr
 
 With the version beta 0.3.x, 2 new classes are introduced:
 
-* **vFeedInfo()**: consists of a set of methods returning information about vFeed project as well as version, update status, authors, license etc. At this time, few methods are implemented (get_version, get_owner). As this is not the main class to focus on, i will skip it for now.
-* **vFeed(**): the flagship class of vFeed framework. With this latest release, It consists of average 15 methods each could be invoked separately. The total number of methods may increase very quickly. So keep an eye on documentation update and announcement. Anyway, the code source is self-explanatory and easy to read.
+* **vFeedInfo()**: consists of a set of methods returning information about vFeed project as well as version, update status, authors, license etc. At this time, few methods are implemented (get_version, get_owner). As this is not the main class to focus on, i will skip it for now. vFeedInfo is imported from [`vfeed\info.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/info.py)
+* **vFeed(**): the flagship class of vFeed framework. With this latest release, It consists of average 15 methods each could be invoked separately. The total number of methods may increase very quickly. So keep an eye on documentation update and announcement. Anyway, the code source is self-explanatory and easy to read. vFeed is imported from [`vfeed\api.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py)
 
 ### vFeed is tested/working on the following platforms:
 ===
@@ -26,6 +26,31 @@ With the version beta 0.3.x, 2 new classes are introduced:
 * [PwnPad official ](http://pwnieexpress.com/products/pwnpad) and [Pwnpad Community] (http://www.toolswatch.org/2013/05/installing-my-own-pwnpad-community-for-fun-and-for-less-than-300/)
 
 > Nota: if you have succeeded to make vFeed running without trouble in other OS than the listed above, please let me know at `hacker at toolswatch dot org` or open ticket (use enhancement label)
+
+### Installation
+
+Installing vFeed could be easily achieved using git commands.
+
+`git clone https://github.com/toolswatch/vFeed.git`
+
+**or**
+
+downloading a zipped version of the master repository from this location >> [https://github.com/toolswatch/vFeed/archive/master.zip](https://github.com/toolswatch/vFeed/archive/master.zip)
+
+### Prerequisites
+
+As explained above, vFeed consists of python libraries and a SQLite database (vfeed.db) that stores the multiple mapping tables with associated data. Therefore, the database is a mandatory masterpiece of the vFeed concept.
+
+First time, after downloading the vFeed code source, invoking the methods by any means (see below) will raise the following error:
+
+<pre><code>[error] vfeed.db is missing.
+[db_error] use the "vfeed_update.py" to retrieve a fresh copy of the database http://www.toolswatch.org/vfeed/
+</code></pre>
+
+You have either 2 ways to get a fresh copy of the vfeed.db
+* Using the automated script`vfeed_update.py`. The updater will connect to the primary repository and download a compressed file (tar.gz). Do not interrupt the process. The database should be available unless an exception is raised. If so, consider opening a ticket and describe as detailed as possible the issue.
+* Download the database manually from the primary location >> [http://www.toolswatch.org/vfeed/vfeed.db.tgz] (http://www.toolswatch.org/vfeed/vfeed.db.tgz). Extract it into the root directory of your vFeed package.
+
 
 ### Invoking as API
 ===
@@ -82,7 +107,7 @@ The sample code [`vFeedAPI_calls_1.py`] (https://github.com/toolswatch/vFeed/blo
 
 > The returned values as dictionary should be deprecated with the next coming releases. Andres Riancho suggested in [ticket #13](https://github.com/toolswatch/vFeed/issues/13) the use of [easydict] (https://pypi.python.org/pypi/easydict)
 
-### Command-line base
+### Command-line based 
 
 vFeed is easily integrated with pentesting labs environment such as Kali, Watobo, Samurai or any OS/device with Python 2.7 such as pwnpad or beaglebone. For this reason, it could be invoked from a command-line. [`vFeedAPI_calls_2.py`] (https://github.com/toolswatch/vFeed/blob/master/vFeedAPI_calls_2.py) is available for this purpose. 
 
@@ -102,6 +127,42 @@ checkMS | checkKB | checkAIXAPAR | checkREDHAT | checkSUSE | checkDEBIAN | check
 exportXML (for exporting the vFeed XML file)
 </code></pre>
 
-* Api Method : basically these are the methods implemented within the [vfeed\api.py] (https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py) which is the main class. The available methods to date are shown above (checkCVE ....exportXML)
-* CVE_id : this is the [CVE] (http://cve.mitre.org/) which stands or **C**ommon **V**ulnerability **E**numeration identifier. 
+* Api Method : basically these are the methods implemented within the [`vfeed\api.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py) which is the main class. The available methods to date are shown above (checkCVE ....exportXML)
+* CVE_id : this is the [CVE] (http://cve.mitre.org/) which stands or **C**ommon **V**ulnerability **E**numeration identifier (ex: CVE-2013-2324)
 
+##### Calling checkCVE() from command-line
+
+<pre><code> python vFeedAPI_calls_2.py checkCVE CVE-2013-1347
+</code></pre>
+
+For this example, i called the method `checkCVE` to verify **CVE-2013-1347** basic information.
+
+The result values should be: 
+
+* [cve_description]: Microsoft Internet Explorer 8 does not properly handle objects in memory, which allows remote attackers to execute arbitrary code by accessing an object that (1) was not properly allocated or (2) is deleted, as exploited in the wild in May 2013.
+* [cve_published]: 2013-05-05T07:07:00.527-04:00
+* [cve_modified]: 2013-05-15T23:35:29.683-04:00
+
+##### Calling checkRISK() from command-line
+
+<pre><code> python vFeedAPI_calls_2.py checkRISK CVE-2013-1347
+</code></pre>
+* Severity: High
+* Top vulnerablity: False
+* PCI compliance: Failed
+
+##### Calling checkSAINT() from command-line
+
+<pre><code> python vFeedAPI_calls_2.py checkSAINT CVE-2013-1347
+</code></pre>
+
+* [SAINTEXPLOIT_id]: exploit_info/ie_cgenericelement_memory_corruption
+* [SAINTEXPLOIT_TITLE]: Internet Explorer CGenericElement Object Use-after-free Vulnerability
+* [SAINTEXPLOIT_FILE]: http://www.saintcorporation.com/cgi-bin/exploit_info/ie_cgenericelement_memory_corruption
+
+##### Exporting to vFeed XML format
+
+<pre><code> python vFeedAPI_calls_2.py exportXML CVE-2013-1347
+</code></pre>
+
+* [info] vFeed xml file CVE_2013_1347.xml exported for CVE-2013-1347
