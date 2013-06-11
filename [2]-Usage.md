@@ -166,3 +166,21 @@ The result values should be:
 </code></pre>
 
 * [info] vFeed xml file CVE_2013_1347.xml exported for CVE-2013-1347
+
+The vFeed XML format is generated and ready to be consumed (using your script) or just edit it (with an XML reader as Firefox or IE).
+
+The XML file is easy to interpret and contains different sections
+
+* The Entry ID : with CVE id, vFeed id, description, issue date and link to the original identifier.
+* The Vulnerability References : References related to the CVE
+* Vulnerable Targets according : Listing of CPE (Common Platform Enumeration)
+* Risk Scoring Evaluation : The security status (high, moderate or low), CVSS (base, exploit, impact), Top Vulnerable (True : if CVSS(base, exploit, impact) eq 10 | False : either), PCI Compliance (Passed/Failed)
+* Patch Management : Patch References IDs from Vendors
+* Attack and Weaknesses Categories : Listing of CWE (Common Weakness Enumeration)
+* Assessment and security Tests : Enumeration of all scripts that could be leveraged to check/test the vulnerability (OVAL ids, Nessus Scripts, Exploits (EDB, SaintCorpotation, Metasploit) ....)
+
+
+ 
+
+
+ 
