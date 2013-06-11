@@ -16,7 +16,7 @@ With the version beta 0.3.x, 2 new classes are introduced:
 * **vFeedInfo()**: consists of a set of methods returning information about vFeed project as well as version, update status, authors, license etc. At this time, few methods are implemented (get_version, get_owner). As this is not the main class to focus on, i will skip it for now. vFeedInfo is imported from [`vfeed\info.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/info.py)
 * **vFeed(**): the flagship class of vFeed framework. With this latest release, It consists of average 15 methods each could be invoked separately. The total number of methods may increase very quickly. So keep an eye on documentation update and announcement. Anyway, the code source is self-explanatory and easy to read. vFeed is imported from [`vfeed\api.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py)
 
-### vFeed is tested/working on the following platforms:
+### vFeed is working on the following platforms:
 ===
 * MAC OS X 10.6 and above
 * Microsoft Windows XP with portable python 2.7.5
