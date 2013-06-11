@@ -48,8 +48,8 @@ First time, after downloading the vFeed code source, invoking the methods by any
 </code></pre>
 
 You have either 2 ways to get a fresh copy of the vfeed.db
-* Using the automated script`vfeed_update.py`. The updater will connect to the primary repository and download a compressed file (tar.gz). Do not interrupt the process. The database should be available unless an exception is raised. If so, consider opening a ticket and describe as detailed as possible the issue.
-* Download the database manually from the primary location >> [http://www.toolswatch.org/vfeed/vfeed.db.tgz] (http://www.toolswatch.org/vfeed/vfeed.db.tgz). Extract it into the root directory of your vFeed package.
+* **Automated**: Using the script`vfeed_update.py`. The updater will connect to the primary repository and download a compressed file (tar.gz). Do not interrupt the process. The database should be available unless an exception is raised. If so, consider opening a ticket and describe as detailed as possible the issue.
+* **Manual**: Download the database manually from the primary location >> [http://www.toolswatch.org/vfeed/vfeed.db.tgz] (http://www.toolswatch.org/vfeed/vfeed.db.tgz). Extract it into the root directory of your vFeed package.
 
 
 ### Invoking as API
@@ -127,8 +127,8 @@ checkMS | checkKB | checkAIXAPAR | checkREDHAT | checkSUSE | checkDEBIAN | check
 exportXML (for exporting the vFeed XML file)
 </code></pre>
 
-* Api Method : basically these are the methods implemented within the [`vfeed\api.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py) which is the main class. The available methods to date are shown above (checkCVE ....exportXML)
-* CVE_id : this is the [CVE] (http://cve.mitre.org/) which stands or **C**ommon **V**ulnerability **E**numeration identifier (ex: CVE-2013-2324)
+* **Api Method** : basically these are the methods implemented within the [`vfeed\api.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py) which is the main class. The available methods to date are shown above (checkCVE ....exportXML)
+* **CVE_id** : this is the [CVE] (http://cve.mitre.org/) which stands or **C**ommon **V**ulnerability **E**numeration identifier (ex: CVE-2013-2324)
 
 ##### Calling checkCVE() from command-line
 
@@ -171,13 +171,13 @@ The vFeed XML format is generated and ready to be consumed (using your script) o
 
 The XML file is easy to interpret and contains different sections
 
-* The Entry ID : with CVE id, vFeed id, description, issue date and link to the original identifier.
-* The Vulnerability References : References related to the CVE
-* Vulnerable Targets according : Listing of CPE (Common Platform Enumeration)
-* Risk Scoring Evaluation : The security status (high, moderate or low), CVSS (base, exploit, impact), Top Vulnerable (True : if CVSS(base, exploit, impact) eq 10 | False : either), PCI Compliance (Passed/Failed)
-* Patch Management : Patch References IDs from Vendors
-* Attack and Weaknesses Categories : Listing of CWE (Common Weakness Enumeration)
-* Assessment and security Tests : Enumeration of all scripts that could be leveraged to check/test the vulnerability (OVAL ids, Nessus Scripts, Exploits (EDB, SaintCorpotation, Metasploit) ....)
+* **The Entry ID**: with CVE id, vFeed id, description, issue date and link to the original identifier.
+* **The Vulnerability References**: References related to the CVE
+* **Vulnerable Targets**: Listing of CPE (Common Platform Enumeration)
+* **Risk Scoring Evaluation**: The security status (high, moderate or low), CVSS (base, exploit, impact), Top Vulnerable (True : if CVSS(base, exploit, impact) eq 10 | False : either), PCI Compliance (Passed/Failed)
+* **Patch Management**: Patch References IDs from Vendors
+* **Attack and Weaknesses Categories**: Listing of CWE (Common Weakness Enumeration)
+* **Assessment and security Tests**: Enumeration of all scripts that could be leveraged to check/test the vulnerability (OVAL ids, Nessus Scripts, Exploits (EDB, SaintCorpotation, Metasploit) ....)
 
 
  
