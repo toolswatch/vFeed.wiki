@@ -29,6 +29,7 @@ Similarly, any vendor/standard/tool that crosslinks its ID reference with CVEs c
 
 ### vFeed supported Security standards & third-party references
 ===
+The following documentation is not guide to learn security standards. As a result, a minimal knowledge about standards is highly required.
 
 - Security standards
    * CVE [Common Vulnerabilities and Exposures](http://cve.mitre.org)
