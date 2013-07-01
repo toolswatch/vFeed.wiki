@@ -121,14 +121,14 @@ Just run the `vFeedAPI_calls_2.py` in your terminal (linux or windows) without a
 
 <pre><code>-----------------------------------------------------------------------------
 vFeed - Open Source Cross-linked and Aggregated Local Vulnerability Database
-                                                          version beta 0.3.6
+                                                          version beta 0.3.9
 -----------------------------------------------------------------------------
 
-[usage]: vFeedAPI_calls_2.py API_Method CVE_id
+[usage]: vFeedAPI_calls_2.py <API Method> <CVE id>
 
 [info] available API methods:
-checkCVE | checkCPE | checkCVSS | checkCWE | checkREF | checkRISK
-checkOVAL | checkNESSUS | checkEDB | checkSAINT
+checkCVE | checkREF | checkCPE | checkCVSS | checkCWE | checkCAPEC | checkCATEGORY
+checkRISK | checkOVAL | checkNESSUS | checkEDB | checkSAINT | checkMSF 
 checkMS | checkKB | checkAIXAPAR | checkREDHAT | checkSUSE | checkDEBIAN | checkMANDRIVA
 exportXML (for exporting the vFeed XML file)
 </code></pre>
@@ -151,20 +151,32 @@ The result values should be:
 
 ##### Calling checkRISK() from command-line
 
-<pre><code> python vFeedAPI_calls_2.py checkRISK CVE-2013-1347
+<pre><code>python vFeedAPI_calls_2.py checkRISK CVE-2013-1347
+
+Severity: High
+Top vulnerablity: False
+PCI compliance: Failed
+is Top alert: Insufficient Control Flow Management 
 </code></pre>
-* Severity: High
-* Top vulnerablity: False
-* PCI compliance: Failed
 
 ##### Calling checkSAINT() from command-line
 
 <pre><code> python vFeedAPI_calls_2.py checkSAINT CVE-2013-1347
 </code></pre>
+* [saintexploit_id]: exploit_info/ie_cgenericelement_memory_corruption
+* [saintexploit_title]: Internet Explorer CGenericElement Object Use-after-free Vulnerability
+* [saintexploit_file]: http://www.saintcorporation.com/cgi-bin/exploit_info/ie_cgenericelement_memory_corruption
+* [stats] 1 SaintExploit id(s)
 
-* [SAINTEXPLOIT_id]: exploit_info/ie_cgenericelement_memory_corruption
-* [SAINTEXPLOIT_TITLE]: Internet Explorer CGenericElement Object Use-after-free Vulnerability
-* [SAINTEXPLOIT_FILE]: http://www.saintcorporation.com/cgi-bin/exploit_info/ie_cgenericelement_memory_corruption
+##### Calling checkMSF() from command-line
+
+<pre><code> python vFeedAPI_calls_2.py checkMSF CVE-2013-1347
+</code></pre>
+
+* [msf_id]: ie_cgenericelement_uaf.rb
+* [msf_title]: MS13-038 Microsoft Internet Explorer CGenericElement Object Use-After-Free Vulnerability
+* [msf_file]: metasploit-framework/modules/exploits/windows/browser/ie_cgenericelement_uaf.rb
+* [stats] 1 MSF Exploit id(s)
 
 ##### Exporting to vFeed XML format
 
