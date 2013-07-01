@@ -91,9 +91,15 @@ if cvssScore:
     print 'base score:', cvssScore['base']
     print 'impact score:', cvssScore['impact']
     print 'exploit score:', cvssScore['exploit']
+    print 'AV (access vector):', cvssScore['access_vector']
+    print 'AC (access complexity):', cvssScore['access_complexity']
+    print 'Au (authentication):', cvssScore['authentication']
+    print 'C (confidentiality impact):', cvssScore['confidentiality_impact']
+    print 'I (integrity impact):', cvssScore['integrity_impact']
+    print 'A (availability impact):', cvssScore['availability_impact']
 </code></pre>
 
-This method returns a dictionary with 3 keys : base, impactand and exploit.
+This method returns a dictionary with 9 keys : base, impact, exploit and vectors (access_vector, access_complexity, authentication, confidentiality_impact, integrity_impact and availability_impact). 
 
 The results should look like (the following info are related to CVE-2013-3661)
 
