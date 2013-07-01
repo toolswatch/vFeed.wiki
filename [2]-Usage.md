@@ -95,13 +95,19 @@ if cvssScore:
 
 This method returns a dictionary with 3 keys : base, impactand and exploit.
 
-The results should look like
+The results should look like (the following info are related to CVE-2013-3661)
 
-**base score**: 9.3
-
-**impact score**: 10.0
-
-**exploit score**: 8.6
+<pre><code>base score: 4.9
+impact score: 6.9
+exploit score: 3.9
+AV (access vector): local
+AC (access complexity): low
+Au (authentication): none
+C (confidentiality impact): none
+I (integrity impact): none
+A (availability impact): complete
+[invoking] the checkREF() method 
+</code></pre>
 
 The sample code [`vFeedAPI_calls_1.py`] (https://github.com/toolswatch/vFeed/blob/master/vFeedAPI_calls_1.py) highlights how each method is called with the expected returned values.
 
