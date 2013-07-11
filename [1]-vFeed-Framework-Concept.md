@@ -41,9 +41,9 @@ The following documentation is not guide to learn security standards. As a resul
 * Vulnerability Assessment & Exploitation IDs 
    * OVAL IDs
    * Nessus IDs
-   * Metasploit Exploits (in progress)
+   * Metasploit Exploits and Plugins
    * Exploit Database IDs
-   * Milw0rm IDs (in progress)
+   * Milw0rm IDs
    * Saint Corporation Exploits IDs (available)
 * Vendors Security Alerts 
    * Microsoft MS (available)
