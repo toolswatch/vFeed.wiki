@@ -39,12 +39,13 @@ The following documentation is not guide to learn security standards. As a resul
    * CAPEC [Common Attack Pattern Enumeration and Classification](http://capec.mitre.org) 
    * CVSS [Common Vulnerability Scoring System](http://www.first.org/cvss) 
 * Vulnerability Assessment & Exploitation IDs 
-   * OVAL IDs
-   * Nessus IDs
-   * Metasploit Exploits and Plugins
-   * Exploit Database IDs
-   * Milw0rm IDs
+   * OVAL IDs (available)
+   * Nessus IDs (available)
+   * Metasploit Exploits and Plugins (available)
+   * Exploit Database IDs (partially available)
+   * Milw0rm IDs (available)
    * Saint Corporation Exploits IDs (available)
+   * OpenVAS IDs (in progress)
 * Vendors Security Alerts 
    * Microsoft MS (available)
    * Microsoft KB (available)
