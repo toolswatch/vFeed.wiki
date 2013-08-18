@@ -57,19 +57,17 @@ Here is the main syntax and steps for invoking vfeed within your scripts.
 
 (3) getFunc = vfeed.get_function()
 
-* 1 - importing the class vFeed with all methods*
-* 2 - create an instance of the vFeed. The instance accepts the CVE-id as parameter. And it's mandatory
-* 3 - call the method you need where function() is cve(), cpe(), cwe() etc  …
+1. importing the class vFeed with all methods
+1. create an instance of the vFeed. The instance accepts the CVE-id as parameter. And it's mandatory
+1. call the method you need where function() is cve(), cpe(), cwe() etc  …
 
 **get_cve() :** used to get the basic CVE information such as description, published and modified date. It accepts 3 keys : summary, published and modified. 
 
 It should be invoked as following cve_info = vfeed.get_cve(). Enumerating the basic CVE attributes is done as following :
 
-print ' CVE summary: ', cve_info['summary']
-
-print ' CVE Published date: ', cve_info['published']
-
-print ' CVE Modified date: ', cve_info['modified']
+* print ' CVE summary: ', cve_info['summary']
+* print ' CVE Published date: ', cve_info['published']
+* print ' CVE Modified date: ', cve_info['modified']
 
 or store the values you need for further use
 
@@ -81,16 +79,15 @@ my_cve_modified =  cve_info['modified']
 
 cvss_score = vfeed.get_cvss()
 
-print '[cvss_base]:', cvss_score['base']
-print '[cvss_impact]:', cvss_score['impact']
-print '[cvss_exploit]:', cvss_score['exploit']
-print '[AV (access vector)]:', cvss_score['access_vector']
-print '[AC (access complexity)]:', cvss_score['access_complexity']
-print '[Au (authentication)]:', cvss_score['authentication']    
-print '[C (confidentiality impact)]:', cvss_score['confidentiality_impact']     
-print '[I (integrity impact)]:', cvss_score['integrity_impact']     
-print '[A (availability impact)]:', cvss_score['availability_impact']
-
+* print '[cvss_base]:', cvss_score['base']
+* print '[cvss_impact]:', cvss_score['impact']
+* print '[cvss_exploit]:', cvss_score['exploit']
+* print '[AV (access vector)]:', cvss_score['access_vector']
+* print '[AC (access complexity)]:', cvss_score['access_complexity']
+* print '[Au (authentication)]:', cvss_score['authentication']    
+* print '[C (confidentiality impact)]:', cvss_score['confidentiality_impact']     
+* print '[I (integrity impact)]:', cvss_score['integrity_impact']     
+* print '[A (availability impact)]:', cvss_score['availability_impact']
 
 **get_refs() :** returns the references sources and links. 2 keys accepted "id" and "link". There is a small trick you need to care of. References could be many so you need to loop into the length of the returned dictionary. This is done as following. 
 
@@ -101,4 +98,3 @@ for i in range(0, len(cve_refs)):
         print ' The reference Link', cve_refs[i]['link']
 
 For invoking the other methods, just check the main vfeed command-line interface [`vfeeclid.py`](https://github.com/toolswatch/vFeed/blob/master/vfeedcli.py). The code is self-explanatory.
-
