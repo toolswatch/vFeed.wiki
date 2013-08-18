@@ -66,7 +66,9 @@ Here is the main syntax and steps for invoking vfeed within your scripts.
 It should be invoked as following cve_info = vfeed.get_cve(). Enumerating the basic CVE attributes is done as following :
 
 print ' CVE summary: ', cve_info['summary']
+
 print ' CVE Published date: ', cve_info['published']
+
 print ' CVE Modified date: ', cve_info['modified']
 
 or store the values you need for further use
