@@ -14,7 +14,8 @@ The following sample scripts will highlight the way you should use vFeedApi libr
 With the version beta 0.3.x, 2 new classes are introduced:
 
 * **vFeedInfo()**: consists of a set of methods returning information about vFeed project as well as version, update status, authors, license etc. At this time, few methods are implemented (get_version, get_owner). As this is not the main class to focus on, i will skip it for now. vFeedInfo is imported from [`vfeed\info.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/info.py)
-* **vFeed(**): the flagship class of vFeed framework. With this latest release, It consists of average 15 methods each could be invoked separately. The total number of methods may increase very quickly. So keep an eye on documentation update and announcement. Anyway, the code source is self-explanatory and easy to read. vFeed is imported from [`vfeed\api.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py)
+* **vFeed(**): The class used to interact with methods. It consists of average 30 methods each could be invoked separately. The total number of methods may increase very quickly. So keep an eye on documentation update and announcement. Anyway, the code source is self-explanatory and easy to read. vFeed is imported from [`vfeed\api.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py)
+* **vFeedXML(**): the flagship class for generating th vFeed XML format. It has been introduced with version 0.4.0. Read the code here [`vfeed\exportxml.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/exportxml.py)
 
 ### vFeed is working on the following platforms:
 ===
@@ -54,7 +55,7 @@ You have either 2 ways to get a fresh copy of the vfeed.db
 
 ### Invoking as API
 ===
-The `vfeedcli.py` demonstrates the ability to call a method, which will be querying the data from your own programs/scripts by importing the appropriate library. Let’s see how it operates through some examples.
+The `vfeed_calls_samples.py` demonstrates the ability to call a method, which will be querying the data from your own programs/scripts by importing the appropriate library. Let’s see how it operates through some examples.
 
 ##### Creating the instance
 
@@ -67,11 +68,11 @@ vfeed = vFeed(cve)
 
 For now and onward, the vfeed instance will be invoked with the appropriate method.
 
-##### Calling checkCVE()
-<pre><code>cveInfo = vfeed.checkCVE()
-print 'description: ' , cveInfo['cveDescription']
-print 'published date: ', cveInfo['publishedDate']
-print 'modified date: ', cveInfo['modifiedDate']
+##### Calling get_cve()
+<pre><code>cveInfo = vfeed.get_cve()
+print 'description: ' , cveInfo['summary']
+print 'published date: ', cveInfo['published']
+print 'modified date: ', cveInfo['modified']
 </code></pre>
 
 This method returns a dictionary with 3 keys : cveDescription, publishedDate and modifiedDate.
@@ -85,8 +86,8 @@ The result will look like
 **modified date**:  2013-05-14T22:39:33.470-04:00
 
 
-##### Calling checkCVSS()
-<pre><code>cvssScore = vfeed.checkCVSS()
+##### Calling get_cvss()
+<pre><code>cvssScore = vfeed.get_cvss()
 if cvssScore:
     print 'base score:', cvssScore['base']
     print 'impact score:', cvssScore['impact']
@@ -115,49 +116,70 @@ A (availability impact): complete
 [invoking] the checkREF() method 
 </code></pre>
 
-The sample code [`vFeedAPI_calls_1.py`] (https://github.com/toolswatch/vFeed/blob/master/vFeedAPI_calls_1.py) highlights how each method is called with the expected returned values.
+The sample code [`vfeed_calls_samples.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed_calls_samples.py) highlights how each method is called with the expected returned values.
 
 > The returned values as dictionary should be deprecated with the next coming releases. Andres Riancho suggested in [ticket #13](https://github.com/toolswatch/vFeed/issues/13) the use of [easydict] (https://pypi.python.org/pypi/easydict)
 
+##### Exporting XML with export()
+
+First, you have to create a new instance as the export function is now a separate class.
+
+The following code shows how to create a vFeedXML() class instance.
+
+<pre><code>from vfeed import vFeed
+cve_found_scanner= "CVE-2008-1447"
+vfeed = vFeedXML(cve_found_scanner)
+vfeed.export()
+</code></pre>
+
+You should then have a file called `CVE_2008_1447.xml`
+
 ### Command-line based 
 
-vFeed is easily integrated with pentesting labs environment such as Kali, Watobo, Samurai or any OS/device with Python 2.7 such as pwnpad or beaglebone. For this reason, it could be invoked from a command-line. [`vFeedAPI_calls_2.py`] (https://github.com/toolswatch/vFeed/blob/master/vFeedAPI_calls_2.py) is available for this purpose. 
+vFeed is easily integrated with pentesting labs environment such as Kali, Watobo, Samurai or any OS/device with Python 2.7 such as pwnpad or beaglebone. For this reason, it could be invoked from a command-line. [`vfeedcli.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeedcli.py) is available for this purpose. 
 
-Just run the `vFeedAPI_calls_2.py` in your terminal (linux or windows) without any arguments. A simple help will quickly indicate the 2 arguments are mandatory.
+Just run the `vfeedcli.py` in your terminal (linux or windows) without any arguments. A simple help will quickly indicate the 2 arguments are mandatory.
 
 <pre><code>-----------------------------------------------------------------------------
 vFeed - Open Source Cross-linked and Aggregated Local Vulnerability Database
-                                                          version beta 0.3.9
+                                                          version beta 0.3.4
+                                         https://github.com/toolswatch/vFeed
 -----------------------------------------------------------------------------
 
-[usage]: vFeedAPI_calls_2.py <API Method> <CVE id>
+[usage]: vfeedcli.py method cve_id
 
-[info] available API methods:
-checkCVE | checkREF | checkCPE | checkCVSS | checkCWE | checkCAPEC | checkCATEGORY
-checkRISK | checkOVAL | checkNESSUS | checkEDB | checkSAINT | checkMSF 
-checkMS | checkKB | checkAIXAPAR | checkREDHAT | checkSUSE | checkDEBIAN | checkMANDRIVA
-exportXML (for exporting the vFeed XML file)
+[info] Available vFeed methods:
+Information  ==> get_cve | get_cpe | get_cwe | get_capec | get_category | get_iavm
+References   ==> get_refs | get_scip | get_osvdb | get_certvn
+Risk         ==> get_risk | get_cvss
+Patchs       ==> get_ms | get_kb | get_aixapar | get_redhat | get_suse | get_debian
+Patchs       ==> get_mandriva | get_cisco | get_ubuntu | get_gentoo | get_fedora
+Assessment   ==> get_oval | get_nessus | get_openvas 
+Exploitation ==> get_milw0rm | get_edb | get_saint | get_msf
+
+Hint: Type ./vfeedcmd.py export CVE-XXXX-XXXX to export the CVE as vFeed XML format
+
 </code></pre>
 
 * **Api Method** : basically these are the methods implemented within the [`vfeed\api.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py) which is the main class. The available methods to date are shown above (checkCVE ....exportXML)
 * **CVE_id** : this is the [CVE] (http://cve.mitre.org/) which stands or **C**ommon **V**ulnerability **E**numeration identifier (ex: CVE-2013-2324)
 
-##### Calling checkCVE() from command-line
+##### Calling get_cve() from command-line
 
-<pre><code> python vFeedAPI_calls_2.py checkCVE CVE-2013-1347
+<pre><code> python vfeedcli.py get_cve CVE-2013-1347
 </code></pre>
 
-For this example, i called the method `checkCVE` to verify **CVE-2013-1347** basic information.
+For this example, i called the method `get_cve` to verify **CVE-2013-1347** basic information.
 
 The result values should be: 
 
-* [cve_description]: Microsoft Internet Explorer 8 does not properly handle objects in memory, which allows remote attackers to execute arbitrary code by accessing an object that (1) was not properly allocated or (2) is deleted, as exploited in the wild in May 2013.
-* [cve_published]: 2013-05-05T07:07:00.527-04:00
-* [cve_modified]: 2013-05-15T23:35:29.683-04:00
+* [summary]: Microsoft Internet Explorer 8 does not properly handle objects in memory, which allows remote attackers to execute arbitrary code by accessing an object that (1) was not properly allocated or (2) is deleted, as exploited in the wild in May 2013.
+* [published]: 2013-05-05T07:07:00.527-04:00
+* [modified]: 2013-05-15T23:35:29.683-04:00
 
-##### Calling checkRISK() from command-line
+##### Calling get_risk() from command-line
 
-<pre><code>python vFeedAPI_calls_2.py checkRISK CVE-2013-1347
+<pre><code>python vfeedcli.py get_risk CVE-2013-1347
 
 Severity: High
 Top vulnerablity: False
@@ -165,18 +187,18 @@ PCI compliance: Failed
 is Top alert: Insufficient Control Flow Management 
 </code></pre>
 
-##### Calling checkSAINT() from command-line
+##### Calling get_saint() from command-line
 
-<pre><code> python vFeedAPI_calls_2.py checkSAINT CVE-2013-1347
+<pre><code> python vfeedcli.py get_saint CVE-2013-1347
 </code></pre>
 * [saintexploit_id]: exploit_info/ie_cgenericelement_memory_corruption
 * [saintexploit_title]: Internet Explorer CGenericElement Object Use-after-free Vulnerability
 * [saintexploit_file]: http://www.saintcorporation.com/cgi-bin/exploit_info/ie_cgenericelement_memory_corruption
 * [stats] 1 SaintExploit id(s)
 
-##### Calling checkMSF() from command-line
+##### Calling get_msf() from command-line
 
-<pre><code> python vFeedAPI_calls_2.py checkMSF CVE-2013-1347
+<pre><code> python vfeedcli.py get_msf CVE-2013-1347
 </code></pre>
 
 * [msf_id]: ie_cgenericelement_uaf.rb
@@ -186,7 +208,7 @@ is Top alert: Insufficient Control Flow Management
 
 ##### Exporting to vFeed XML format
 
-<pre><code> python vFeedAPI_calls_2.py exportXML CVE-2013-1347
+<pre><code> python vfeedcli.py export CVE-2013-1347
 </code></pre>
 
 * [info] vFeed xml file CVE_2013_1347.xml exported for CVE-2013-1347
