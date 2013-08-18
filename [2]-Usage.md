@@ -1,6 +1,6 @@
-> Documentation version 0.3
+> Documentation version 0.4
 
-> Applied to version beta 0.3.6 and above (until otherwise noted)
+> Applied to version beta 0.4.0 and above (until otherwise noted)
 
 vFeed project consists of a python library to either use as a module, called from your software, or directly from command line. In addition to the library, an SQLite database that stores different mapping tables is also provided.
 Bear in mind that it is always possible to develop your own API in another language. At the time of this writing, the only available library is written in python. The reasons for this choice are various:
@@ -54,7 +54,7 @@ You have either 2 ways to get a fresh copy of the vfeed.db
 
 ### Invoking as API
 ===
-The `vFeedAPI_calls_1.py` demonstrates the ability to call a method, which will be querying the data from your own programs/scripts by importing the appropriate library. Let’s see how it operates through some examples.
+The `vfeedcli.py` demonstrates the ability to call a method, which will be querying the data from your own programs/scripts by importing the appropriate library. Let’s see how it operates through some examples.
 
 ##### Creating the instance
 
