@@ -57,9 +57,9 @@ Here is the main syntax and steps for invoking vfeed within your scripts.
 
 (3) getFunc = vfeed.get_function()
 
-1 - importing the class vFeed with all methods
-2 - create an instance of the vFeed. The instance accepts the CVE-id as parameter. And it's mandatory
-3 - call the method you need where function() is cve(), cpe(), cwe() etc  …
+* 1 - importing the class vFeed with all methods*
+* 2 - create an instance of the vFeed. The instance accepts the CVE-id as parameter. And it's mandatory
+* 3 - call the method you need where function() is cve(), cpe(), cwe() etc  …
 
 **get_cve() :** used to get the basic CVE information such as description, published and modified date. It accepts 3 keys : summary, published and modified. 
 
