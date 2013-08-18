@@ -92,9 +92,8 @@ cvss_score = vfeed.get_cvss()
 **get_refs() :** returns the references sources and links. 2 keys accepted "id" and "link". There is a small trick you need to care of. References could be many so you need to loop into the length of the returned dictionary. This is done as following. 
 
 cve_refs = vfeed.get_refs()
-
-for i in range(0, len(cve_refs)):
-        print 'The reference source :', cve_refs[i]['id']
-        print ' The reference Link', cve_refs[i]['link']
-
+`for i in range(0, len(cve_refs)):
+        
+print 'The reference source :', cve_refs[i]['id']
+        print ' The reference Link', cve_refs[i]['link']`
 For invoking the other methods, just check the main vfeed command-line interface [`vfeeclid.py`](https://github.com/toolswatch/vFeed/blob/master/vfeedcli.py). The code is self-explanatory.
