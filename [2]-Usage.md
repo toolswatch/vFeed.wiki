@@ -118,8 +118,6 @@ A (availability impact): complete
 
 The sample code [`vfeed_calls_samples.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed_calls_samples.py) highlights how each method is called with the expected returned values.
 
-> The returned values as dictionary should be deprecated with the next coming releases. Andres Riancho suggested in [ticket #13](https://github.com/toolswatch/vFeed/issues/13) the use of [easydict] (https://pypi.python.org/pypi/easydict)
-
 ##### Exporting XML with export()
 
 First, you have to create a new instance as the export function is now a separate class.
