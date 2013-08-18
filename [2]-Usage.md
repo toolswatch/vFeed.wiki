@@ -112,8 +112,7 @@ AC (access complexity): low
 Au (authentication): none
 C (confidentiality impact): none
 I (integrity impact): none
-A (availability impact): complete
-[invoking] the checkREF() method 
+A (availability impact): complete 
 </code></pre>
 
 The sample code [`vfeed_calls_samples.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed_calls_samples.py) highlights how each method is called with the expected returned values.
@@ -159,7 +158,7 @@ Hint: Type ./vfeedcmd.py export CVE-XXXX-XXXX to export the CVE as vFeed XML for
 
 </code></pre>
 
-* **Api Method** : basically these are the methods implemented within the [`vfeed\api.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py) which is the main class. The available methods to date are shown above (checkCVE ....exportXML)
+* **Api Method** : basically these are the methods implemented within the [`vfeed\api.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py) which is the main class. The available methods to date are shown above (get_cve ....export)
 * **CVE_id** : this is the [CVE] (http://cve.mitre.org/) which stands or **C**ommon **V**ulnerability **E**numeration identifier (ex: CVE-2013-2324)
 
 ##### Calling get_cve() from command-line
