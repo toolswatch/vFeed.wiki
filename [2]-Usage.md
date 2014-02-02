@@ -1,6 +1,6 @@
-> Documentation version 0.4
+> Documentation version 0.4.7
 
-> Applied to version beta 0.4.0 and above (until otherwise noted)
+> Applied to version beta 0.4.7 and above (until otherwise noted)
 
 vFeed project consists of a python library to either use as a module, called from your software, or directly from command line. In addition to the library, an SQLite database that stores different mapping tables is also provided.
 Bear in mind that it is always possible to develop your own API in another language. At the time of this writing, the only available library is written in python. The reasons for this choice are various:
@@ -50,7 +50,7 @@ First time, after downloading the vFeed code source, invoking the methods by any
 </code></pre>
 
 You have either 2 ways to get a fresh copy of the vfeed.db
-* **Automated**: Using the script`vfeed_update.py`. The updater will connect to the primary repository and download a compressed file (tar.gz). Do not interrupt the process. The database should be available unless an exception is raised. If so, consider opening a ticket and describe as detailed as possible the issue.
+* **Automated**: Using the method`python vfeedcli.py update`. It will connect to the primary repository and download a compressed file (tar.gz). Do not interrupt the process. The database should be available unless an exception is raised. If so, consider opening a ticket and describe as detailed as possible the issue.
 * **Manual**: Download the database manually from the primary location >> [http://www.toolswatch.org/vfeed/vfeed.db.tgz] (http://www.toolswatch.org/vfeed/vfeed.db.tgz). Extract it into the root directory of your vFeed package.
 
 
