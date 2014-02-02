@@ -16,6 +16,7 @@ With the version beta 0.3.x, 2 new classes are introduced:
 * **vFeedInfo()**: consists of a set of methods returning information about vFeed project as well as version, update status, authors, license etc. At this time, few methods are implemented (get_version, get_owner). As this is not the main class to focus on, i will skip it for now. vFeedInfo is imported from [`vfeed\info.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/info.py)
 * **vFeed(**): The class used to interact with methods. It consists of average 30 methods each could be invoked separately. The total number of methods may increase very quickly. So keep an eye on documentation update and announcement. Anyway, the code source is self-explanatory and easy to read. vFeed is imported from [`vfeed\api.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py)
 * **vFeedXML(**): the flagship class for generating th vFeed XML format. It has been introduced with version 0.4.0. Read the code here [`vfeed\exportxml.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/exportxml.py)
+* **vFeedUpdate(**): Now updating the vulnerability database vFeed.db is no more using the script `vfeed_update.py`. In fact, i refactored this script as Class [`vfeed\uppdate.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/update.py). It has been introduced with version 0.4.7 
 
 ### vFeed is working on the following platforms:
 ===
