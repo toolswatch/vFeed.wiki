@@ -16,7 +16,8 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_scip : retrieve the information related to the SCIP database (owned by scip.ch)
 * get_osvdb : retrieve information related to OSVDB (Open Source Vulnerability DB)
 * get_certvn : retrieve information related to advisories issued by the CERT-VN
-* get_iavm : retrieve information related to DISA/IAVM issued by DoD
+* get_iavm : retrieve information related to DISA/IAVM (Information Assurance Vulnerability Management) issued by DoD
+* get_bid : retrieve information related to SecurityFocus Identifier
 
 ### Risk:
 * get_risk : Calculate the risk related to a CVE in accordance with the CVSS scores.
@@ -34,6 +35,8 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_ubuntu :  enumerate the advisories or patches issued by Ubuntu
 * get_gentoo :  enumerate the advisories or patches issued by Gentoo 
 * get_fedora:  enumerate the advisories or patches issued by Fedora
+* get_hp:  enumerate the advisories or patches issued by HP Hewlett Packard
+* get_vmware:  enumerate the advisories or patches issued by VMware
 
 ### Assessment:
 * get_oval : enumerate the OVAL ids that could be leveraged to check for the vulnerability reported by the CVE. The OVAL interpreter (oval.mitre.org) or any OVAL compliant tool can be used to do so
@@ -45,6 +48,12 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_edb : retrieve the exploit-db, the exploit file name and link. 
 * get_saint : retrieve the exploit id and link from Saint Corporation. This is just informational since you have to get a commercial license for SaintExploit.
 * get_msf : retrieve the appropriate information about the metasploit exploit or plugin.
+
+### XML Export:
+* export : export to vFeed XML format.
+
+### Update:
+* update: Update the vFeed.db cross linked vulnerability database 
 
 ### Main Syntax for invoking the methods
 ===
