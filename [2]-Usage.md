@@ -46,7 +46,7 @@ As explained above, vFeed consists of python libraries and a SQLite database (vf
 First time, after downloading the vFeed code source, invoking the methods by any means (see below) will raise the following error:
 
 <pre><code>[error] vfeed.db is missing.
-[db_error] use the "vfeed_update.py" to retrieve a fresh copy of the database http://www.toolswatch.org/vfeed/
+[db_error] use "./vfeedcli.py update" to retrieve a fresh copy of the database http://www.toolswatch.org/vfeed/
 </code></pre>
 
 You have either 2 ways to get a fresh copy of the vfeed.db
