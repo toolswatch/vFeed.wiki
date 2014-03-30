@@ -11,7 +11,7 @@ vFeed utilizes XML-based format output to describe vulnerabilities, it can be le
 Similarly, any vendor/standard/tool that crosslinks its ID reference with CVEs could be integrated within the vFeed framework and expand the vulnerability description.
 
 * Easily integrated within security labs and other pentesting frameworks (Kali, BackTrack, Samurai...)
-* Easily invoked as API/Method calls from your software or scripts or command-. 2 proof of concepts python are provided for this purpose.
+* Easily invoked as API/Method calls from your software or scripts or command-. A proof of concept python is provided for this purpose.
 * Simplify the extraction of related CVE attributes
 * Help researchers to conduct survey on vulnerabilities (tracking vulnerabilities trends about a specific CPE)
 * Help penetration testers to analyze CVEs and gather extra information to help shape avenues to exploit vulnerabilities.
@@ -22,9 +22,9 @@ Similarly, any vendor/standard/tool that crosslinks its ID reference with CVEs c
 * Built using open source technologies
 * Fully downloadable SQLite local vulnerability database 
 * Structured and flexible XML-based schema to describe vulnerabilities
-* Based on major open standards CVE, CPE, CWE, CVSS..
-* Support correlation with 3rd party security references (CVSS, OSVDB, OVAL…)
-* Extended to support correlation with security assessment and patch vendors (Nessus, Exploit-DB, Redhat, Microsoft..)
+* Based on major open standards CVE, CPE, CWE, CAPEC ...
+* Support correlation with 3rd party security references (IAVA, OSVDB, OVAL…)
+* Extended to support correlation with security assessment and patch vendors (Nessus, Metasploit, Exploit-DB, Redhat, Microsoft..)
 * Simple & ready-to-use Python module with more than 30 methods
 
 ### vFeed supported Security standards & third-party references
