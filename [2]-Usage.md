@@ -76,7 +76,7 @@ print 'published date: ', cveInfo['published']
 print 'modified date: ', cveInfo['modified']
 </code></pre>
 
-This method returns a dictionary with 3 keys : summart, published and modified.
+This method returns a dictionary with 3 keys: summary, published and modified.
 
 The result will look like
 
