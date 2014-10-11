@@ -1,1 +1,0 @@
-Simple and quick tutorial to add new mappers to vFeed DB.
