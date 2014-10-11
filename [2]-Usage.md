@@ -145,23 +145,39 @@ Just run the `vfeedcli.py` in your terminal (linux or windows) without any argum
 
 <pre><code>-----------------------------------------------------------------------------
 vFeed - Open Source Cross-linked and Aggregated Local Vulnerability Database
-                                                          version beta 0.3.4
+                                                               version 0.5.0
                                          https://github.com/toolswatch/vFeed
 -----------------------------------------------------------------------------
 
-[usage]: vfeedcli.py method cve_id
+[usage 1]: python vfeedcli.py <Method> <CVE>
 
 [info] Available vFeed methods:
 Information  ==> get_cve | get_cpe | get_cwe | get_capec | get_category | get_iavm
-References   ==> get_refs | get_scip | get_osvdb | get_certvn
+References   ==> get_refs | get_scip | get_osvdb | get_certvn | get_bid
 Risk         ==> get_risk | get_cvss
-Patchs       ==> get_ms | get_kb | get_aixapar | get_redhat | get_suse | get_debian
-Patchs       ==> get_mandriva | get_cisco | get_ubuntu | get_gentoo | get_fedora
-Assessment   ==> get_oval | get_nessus | get_openvas 
-Exploitation ==> get_milw0rm | get_edb | get_saint | get_msf
+Patchs 1/2   ==> get_ms | get_kb | get_aixapar | get_redhat | get_suse | get_debian | get_hp
+Patchs 2/2   ==> get_mandriva | get_cisco | get_ubuntu | get_gentoo | get_fedora | get_vmware
+Assessment   ==> get_oval | get_nmap | get_nessus | get_openvas 
+Defense      ==> get_snort | get_suricata
+Exploitation ==> get_milw0rm | get_edb | get_saint | get_msf | get_d2
 
-Hint: Type ./vfeedcmd.py export CVE-XXXX-XXXX to export the CVE as vFeed XML format
+----------
+[usage 2]: python vfeedcli.py export <CVE>
+[info]: This method will export the CVE as vFeed XML format
 
+----------
+[usage 3]: python vfeedcli.py search <CVE> | <CPE>
+[info]: This method searches for CVE or CPE. It returns useful information that will help you dig deeper.
+
+----------
+[usage 4]: python vfeedcli.py stats or latest_cve
+[info]: Available stats methods
+Global statistics   ==> get_stats
+Latest Added CVEs   ==> get_latest 
+
+----------
+[Update]: python vfeedcli.py update
+[info]: This method will update the SQLite vfeed database to its latest release
 </code></pre>
 
 * **Api Method** : basically these are the methods implemented within the [`vfeed\api.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py) which is the main class. The available methods to date are shown above (get_cve ....export)
