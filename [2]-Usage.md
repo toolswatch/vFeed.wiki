@@ -327,9 +327,9 @@ The best part here is we know there are some exploits we can levegare to break i
 <pre><code> python vfeedcli.py get_msf CVE-2012-1803 
 </code></pre>
 
-<pre><code> [msf_id]: telnet_ruggedcom.rb
-[msf_title]: RuggedCom Telnet Password Generator
-[msf_file]: metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb
+<pre><code> msf_id: telnet_ruggedcom.rb
+msf_title: RuggedCom Telnet Password Generator
+msf_file: metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb
 
 [stats] 1 Metasploit Exploits/Plugins
 </code></pre>
