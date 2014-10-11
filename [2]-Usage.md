@@ -250,7 +250,7 @@ The search class has been introduced with the version 0.5.0. It uses basic searc
 
 For now, it could be useful to search for CPEs and CVE with levegaring the existence of exploits (Metasploit and ExploitDB). In fact, the search method acts like a decision maker and the trigger is the availability of exploits. 
 
-_One more thing, you need to be familiar with the CPE (Common Platform Enumeration) syntaxes. If you are not, it's never late to learn something new. Point your browser to CPE Mitre website (http://cpe.mitre.org/specification/#naming).
+`**One more thing, you need to be familiar with the CPE (Common Platform Enumeration) syntaxes. If you are not, it's never late to learn something new. Point your browser to CPE Mitre website (http://cpe.mitre.org/specification/#naming).**`
 
 <pre><code> python vfeedcli.py search CVE-2014-0160
 </code></pre>
