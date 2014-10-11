@@ -244,8 +244,17 @@ The XML file is easy to interpret and contains different sections
 * **Attack and Weaknesses Categories**: Listing of CWE (Common Weakness Enumeration)
 * **Assessment and security Tests**: Enumeration of all scripts that could be leveraged to check/test the vulnerability (OVAL ids, Nessus Scripts, Exploits (EDB, SaintCorpotation, Metasploit) ....)
 
+##### Searching for occurrences
 
- 
+<pre><code> python vfeedcli.py search CVE-2014-0160
+</code></pre>
 
+ <pre><code>[+] Querying information for CVE-2014-0160 ...
+	[-] The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information from process memory via crafted packets that trigger a buffer over-read, as demonstrated by reading private keys, related to d1_both.c and t1_lib.c, aka the Heartbleed bug.
+	[!] 2 Metasploit Exploit(s) Found
+	[!] 4 Exploit DB sploits Found
+
+[INFO] Try vfeedcli.py export CVE-2014-0160 for more information !!
+</code></pre>
 
  
