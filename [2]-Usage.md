@@ -396,21 +396,21 @@ Let's target the `cpe:/a:adobe:acrobat:8.1.2` and the CVE-2008-2992 and CVE-2009
  
 <pre><code> python vfeecli get_cve CVE-2008-2992
 
-[cve_description]: Stack-based buffer overflow in Adobe Acrobat and Reader 8.1.2 and earlier allows remote attackers to execute arbitrary code via a PDF file that calls the util.printf JavaScript function with a crafted format string argument, a related issue to CVE-2008-1104.
-[cve_published]: 2008-11-04T13:29:47.667-05:00
-[cve_modified]: 2013-08-27T02:03:01.633-04:00
+description: Stack-based buffer overflow in Adobe Acrobat and Reader 8.1.2 and earlier allows remote attackers to execute arbitrary code via a PDF file that calls the util.printf JavaScript function with a crafted format string argument, a related issue to CVE-2008-1104.
+published: 2008-11-04T13:29:47.667-05:00
+modified: 2013-08-27T02:03:01.633-04:00
 
 python vfeedcli.py get_msf CVE-2008-2992
  ------- 
-adobe_utilprintf.rb
-Adobe util.printf() Buffer Overflow
-metasploit-framework/modules/exploits/windows/fileformat/adobe_utilprintf.rb
+id:adobe_utilprintf.rb
+title:Adobe util.printf() Buffer Overflow
+file:metasploit-framework/modules/exploits/windows/fileformat/adobe_utilprintf.rb
  
 python vfeedcli.py get_msf CVE-2009-0927
  ------- 
-adobe_geticon.rb
-Adobe Collab.getIcon() Buffer Overflow
-metasploit-framework/modules/exploits/windows/fileformat/adobe_geticon.rb
+id:adobe_geticon.rb
+title:Adobe Collab.getIcon() Buffer Overflow
+file:metasploit-framework/modules/exploits/windows/fileformat/adobe_geticon.rb
 </code></pre>
 
 
