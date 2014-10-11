@@ -250,7 +250,7 @@ The search class has been introduced with the version 0.5.0. It uses basic searc
 
 For now, it could be useful to search for CPEs and CVE with levegaring the existence of exploits (Metasploit and ExploitDB). In fact, the search method acts like a decision maker and the trigger is the availability of exploits. 
 
-_One more thing, you need to be familiar with the CPE (Common Platform Enumeration) syntaxes. If you are not, it's never late to learn something new. Point your browser here (http://cpe.mitre.org/specification/#naming)_
+_One more thing, you need to be familiar with the CPE (Common Platform Enumeration) syntaxes. If you are not, it's never late to learn something new. Point your browser to CPE Mitre website (http://cpe.mitre.org/specification/#naming).
 
 <pre><code> python vfeedcli.py search CVE-2014-0160
 </code></pre>
@@ -263,9 +263,82 @@ _One more thing, you need to be familiar with the CPE (Common Platform Enumerati
 [INFO] Try vfeedcli.py export CVE-2014-0160 for more information !!
 </code></pre>
 
-As shown above, the method returns CVE information and leverage the availability of exploits. As a matter of fact, the ’get_cve’ and ’get_msf’  may give the same level of information. As for myself, i would prefer to export the CVE, when it is available in the db, into the vFeed XML format. 
+As shown above, the method returns CVE information and leverages the availability of exploits. As a matter of fact, the `get_cve` and `get_msf` may give the same level of information. As for myself, i would prefer to export the CVE into the vFeed XML format. 
 
-Now let's see how we can leverage the search to get CPEs information. For this first example, i choose an Industrial Switch RuggedCom. 
+Now let's see how we can leverage the search to get CPEs information. For this first example, i choose an Industrial Switch RuggedCom. The CPEs for Ruggedcom switches maybe look like `cpe:/o:ruggedcom` or `cpe:/o:siemens:ruggedcom_rugged_operating_system`. Let's say your are facing a RuggedCom switch during a pentesting. Here where the search class comes into play. Let's start with the first CPE.
+
+<pre><code> python vfeedcli.py search cpe:/o:ruggedcom
+</code></pre>
+
+<pre><code>[+] Querying information for cpe:/o:ruggedcom ...
+	 [-] Total Unique CVEs        [2] 
+	 [-] Total Found CPEs         [6] 
+[+] Gathering information ... 
+	[-] cpe:/o:ruggedcom:ros:3.9
+		[-] CVE-2012-1803 | CVSS Base :8.5
+			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
+			[!] 1 Metasploit Exploit(s) Found
+			[!] 1 Exploit DB sploits Found
+	[-] cpe:/o:ruggedcom:ros:3.8
+		[-] CVE-2012-1803 | CVSS Base :8.5
+			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
+			[!] 1 Metasploit Exploit(s) Found
+			[!] 1 Exploit DB sploits Found
+	[-] cpe:/o:ruggedcom:ros:3.7
+		[-] CVE-2012-1803 | CVSS Base :8.5
+			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
+			[!] 1 Metasploit Exploit(s) Found
+			[!] 1 Exploit DB sploits Found
+	[-] cpe:/o:ruggedcom:ros:3.3
+		[-] CVE-2012-1803 | CVSS Base :8.5
+			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
+			[!] 1 Metasploit Exploit(s) Found
+			[!] 1 Exploit DB sploits Found
+	[-] cpe:/o:ruggedcom:ros:3.2
+		[-] CVE-2012-1803 | CVSS Base :8.5
+			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
+			[!] 1 Metasploit Exploit(s) Found
+			[!] 1 Exploit DB sploits Found
+		[-] CVE-2012-2441 | CVSS Base :8.5
+			[->] RuggedCom Rugged Operating System (ROS) before 3.3 ....
+	[-] cpe:/o:ruggedcom:ros:3.10
+		[-] CVE-2012-1803 | CVSS Base :8.5
+			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
+			[!] 1 Metasploit Exploit(s) Found
+			[!] 1 Exploit DB sploits Found
+</code></pre>
+
+Bingo. Let's see what it says. First, the method does a quick stats and displays the total unique CVEs and CPEs. It will gather all cpe that looks like the input. In SQLite query language, it means i used the like statement. This could be seen as a limitation (for now) as the class support only 1 keyword. This will be fixed in the coming releases.
+
+But still, the search lists the 6 found CPEs which are 
+* cpe:/o:ruggedcom:ros:3.9
+* cpe:/o:ruggedcom:ros:3.8
+* cpe:/o:ruggedcom:ros:3.7
+* cpe:/o:ruggedcom:ros:3.3
+* cpe:/o:ruggedcom:ros:3.2
+* cpe:/o:ruggedcom:ros:3.10
+
+and identifies 2 unique CVEs 
+* CVE-2012-1803 
+* CVE-2012-2441
+
+The best part here is we know there are some exploits we can levegare to break into the RuggedCom switch if it fits the version you found during your engagement. Again to gather more information, we will use the other methods that come with vFeed such as:
+
+<pre><code> python vfeedcli.py get_msf CVE-2012-1803 
+</code></pre>
+
+<pre><code> [msf_id]: telnet_ruggedcom.rb
+[msf_title]: RuggedCom Telnet Password Generator
+[msf_file]: metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb
+
+[stats] 1 Metasploit Exploits/Plugins
+</code></pre>
+
+Et voila, you know what exploit you can use `metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb`
+
+Beautiful isnt it ?
+
+
 
 
  
