@@ -327,7 +327,7 @@ The best part here is we know there are some exploits we can levegare to break i
 <pre><code> python vfeedcli.py get_msf CVE-2012-1803 
 </code></pre>
 
-<pre><code> msf_id: telnet_ruggedcom.rb
+<pre><code>msf_id: telnet_ruggedcom.rb
 msf_title: RuggedCom Telnet Password Generator
 msf_file: metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb
 
@@ -392,7 +392,7 @@ Now let's try one of the favorite social engineering attacks: Crafting a malicio
                 SNIP ....
 </code></pre>
 
-Let's target the `cpe:/a:adobe:acrobat:8.1.2` and the CVE-2008-2992 and CVE-2009-0927 look file since both have metasploit exploits. Leveraging the vFeed methods `get_cve` and `get_msf`, you'll learn that they are suitable to craft a malicious pdf.
+Let's target the `cpe:/a:adobe:acrobat:8.1.2`. The CVE-2008-2992 and CVE-2009-0927 look just fine since both have metasploit exploits. Leveraging the vFeed methods `get_cve` and `get_msf`, you'll learn that they are suitable to craft a malicious pdf.
  
 <pre><code> python vfeecli get_cve CVE-2008-2992
 
