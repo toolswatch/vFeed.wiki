@@ -402,17 +402,17 @@ Let's target the `cpe:/a:adobe:acrobat:8.1.2` and the CVE-2008-2992 and CVE-2009
 
 python vfeedcli.py get_msf CVE-2008-2992
  ------- 
-[msf_id]: adobe_utilprintf.rb
-[msf_title]: Adobe util.printf() Buffer Overflow
-[msf_file]: metasploit-framework/modules/exploits/windows/fileformat/adobe_utilprintf.rb
+[id]: adobe_utilprintf.rb
+[title]: Adobe util.printf() Buffer Overflow
+[file]: metasploit-framework/modules/exploits/windows/fileformat/adobe_utilprintf.rb
 
 [stats] 1 Metasploit Exploits/Plugins
  
 python vfeedcli.py get_msf CVE-2009-0927
  ------- 
-[msf_id]: adobe_geticon.rb
-[msf_title]: Adobe Collab.getIcon() Buffer Overflow
-[msf_file]: metasploit-framework/modules/exploits/windows/fileformat/adobe_geticon.rb
+[id]: adobe_geticon.rb
+[title]: Adobe Collab.getIcon() Buffer Overflow
+[file]: metasploit-framework/modules/exploits/windows/fileformat/adobe_geticon.rb
 
 [stats] 1 Metasploit Exploits/Plugins
 </code></pre>
