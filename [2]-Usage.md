@@ -1,6 +1,6 @@
-> Documentation version 0.4.7
+> Documentation version 0.5.0
 
-> Applied to version beta 0.4.7 and above (until otherwise noted)
+> Applied to version beta 0.5.0  and above (until otherwise noted)
 
 vFeed project consists of a python library to either use as a module, called from your software, or directly from command line. In addition to the library, an SQLite database that stores different mapping tables is also provided.
 Bear in mind that it is always possible to develop your own API in another language. At the time of this writing, the only available library is written in python. The reasons for this choice are various:
@@ -16,15 +16,16 @@ With the version beta 0.3.x, 2 new classes are introduced:
 * **vFeedInfo()**: consists of a set of methods returning information about vFeed project as well as version, update status, authors, license etc. At this time, few methods are implemented (get_version, get_owner). As this is not the main class to focus on, i will skip it for now. vFeedInfo is imported from [`vfeed\info.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/info.py)
 * **vFeed(**): The class used to interact with methods. It consists of average 30 methods each could be invoked separately. The total number of methods may increase very quickly. So keep an eye on documentation update and announcement. Anyway, the code source is self-explanatory and easy to read. vFeed is imported from [`vfeed\api.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py)
 * **vFeedXML(**): the flagship class for generating th vFeed XML format. It has been introduced with version 0.4.0. Read the code here [`vfeed\exportxml.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/exportxml.py)
-* **vFeedUpdate(**): Now updating the vulnerability database vFeed.db is no more using the script `vfeed_update.py`. In fact, i refactored this script as Class [`vfeed\uppdate.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/update.py). It has been introduced with version 0.4.7 
+* **vFeedUpdate(**): Now updating the vulnerability database vFeed.db is no more using the script `vfeed_update.py`. In fact, i refactored this script as Class [`vfeed\update.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/update.py). It has been introduced with version 0.4.7 
 
-### vFeed is working on the following platforms:
+### vFeed is reported working on the following platforms:
 ===
 * MAC OS X 10.6 and above
-* Microsoft Windows XP with portable python 2.7.5
+* Microsoft all versions with portable python 2.7.5
 * [Kali Linux](http://www.kali.org/)
 * [BackTrack](http://www.backtrack-linux.org)
 * [Ubuntu 12.04 LTS](http://www.ubuntu.com/‎)
+* [The ArchAssault penetration testing distribution] (https://archassault.org/packages/archassault/any/vfeed-git/)
 * [PwnPad official ](http://pwnieexpress.com/products/pwnpad) and [Pwnpad Community] (http://www.toolswatch.org/2013/05/installing-my-own-pwnpad-community-for-fun-and-for-less-than-300/)
 
 > Nota: if you have succeeded to make vFeed running without trouble in other OS than the listed above, please let me know at `hacker at toolswatch dot org` or open ticket (use enhancement label)
