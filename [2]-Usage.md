@@ -308,9 +308,9 @@ Now let's see how we can leverage the search to get CPEs information. For this f
 			[!] 1 Exploit DB sploits Found
 </code></pre>
 
-Bingo. Let's see what it says. First, the method does a quick stats and displays the total unique CVEs and CPEs. It will gather all cpe that looks like the input. In SQLite query language, it means i used the like statement. This could be seen as a limitation (for now) as the class support only 1 keyword. This will be fixed in the coming releases.
+Bingo. Let's see what it says. First, the method does a quick stats and displays the total unique CVEs and CPEs. It will gather all cpe that looks like the input. In SQLite query language, it means i used the like statement. This could be seen as a limitation by some folks since the class supports only 1 keyword. This will be fixed in the coming releases. 
 
-But still, the search lists the 6 found CPEs which are 
+But still, the search enumerates the 6 found CPEs which are 
 * cpe:/o:ruggedcom:ros:3.9
 * cpe:/o:ruggedcom:ros:3.8
 * cpe:/o:ruggedcom:ros:3.7
@@ -338,7 +338,83 @@ Et voila, you know what exploit you can use `metasploit-framework/modules/auxili
 
 Beautiful isnt it ?
 
+Now let's try one of the favorite social engineering attacks: Crafting a malicious PDF. During an engagement, your customer may allow you to use SE techniques to test for the awareness maturity level. And you found out by some means that they are using Adobe Reader 8.1.x (seems old but it happens trust me)
 
+<pre><code> python vfeedcli.py search CPE:/a:adobe:acrobat:8.1.2
+</code></pre>
 
+<pre><code>[+] Querying information for cpe:/a:adobe:acrobat:8.1.2 ...
+	 [-] Total Unique CVEs        [166] 
+	 [-] Total Found CPEs         [7] 
+[+] Gathering information ... 
+	[-] cpe:/a:adobe:acrobat:8.1.2:unknown:standard
+		[-] CVE-2008-4812 | CVSS Base :9.3
+			[->] Array index error in Adobe Reader and ....
+		[-] CVE-2008-4813 | CVSS Base :9.3
+			[->] Adobe Reader and Acrobat 8.1.2 and earlier, ....
+		[-] CVE-2008-4814 | CVSS Base :9.3
+			[->] Unspecified vulnerability in a JavaScript method in ....
+		[-] CVE-2008-4815 | CVSS Base :7.5
+			[->] Untrusted search path vulnerability in Adobe Reader ....
+		[-] CVE-2008-4816 | CVSS Base :4.3
+			[->] Unspecified vulnerability in the Download Manager in ....
+		[-] CVE-2008-4817 | CVSS Base :9.3
+			[->] The Download Manager in Adobe Acrobat Professional ....
+.... SNIP
+[-] cpe:/a:adobe:acrobat:8.1.2
+		[-] CVE-2008-2992 | CVSS Base :9.3
+			[->] Stack-based buffer overflow in Adobe Acrobat and ....
+			[!] 1 Metasploit Exploit(s) Found
+			[!] 1 Exploit DB sploits Found
+		[-] CVE-2009-0193 | CVSS Base :9.3
+			[->] Heap-based buffer overflow in Adobe Acrobat Reader ....
+		[-] CVE-2009-0198 | CVSS Base :9.3
+			[->] Heap-based buffer overflow in the JBIG2 filter ....
+		[-] CVE-2009-0509 | CVSS Base :9.3
+			[->] Heap-based buffer overflow in the JBIG2 filter ....
+		[-] CVE-2009-0510 | CVSS Base :9.3
+			[->] Heap-based buffer overflow in the JBIG2 filter ....
+		[-] CVE-2009-0511 | CVSS Base :9.3
+			[->] Heap-based buffer overflow in the JBIG2 filter ....
+		[-] CVE-2009-0512 | CVSS Base :9.3
+			[->] Heap-based buffer overflow in the JBIG2 filter ....
+		[-] CVE-2009-0658 | CVSS Base :9.3
+			[->] Buffer overflow in Adobe Reader 9.0 and ....
+		[-] CVE-2009-0888 | CVSS Base :9.3
+			[->] Heap-based buffer overflow in the JBIG2 filter ....
+		[-] CVE-2009-0889 | CVSS Base :9.3
+			[->] Heap-based buffer overflow in the JBIG2 filter ....
+		[-] CVE-2009-0927 | CVSS Base :9.3
+			[->] Stack-based buffer overflow in Adobe Reader and ....
+			[!] 1 Metasploit Exploit(s) Found
+			[!] 1 Exploit DB sploits Found
+		[-] CVE-2009-0928 | CVSS Base :10.0		
+                SNIP ....
+</code></pre>
 
+Let's target the `cpe:/a:adobe:acrobat:8.1.2` and the CVE-2008-2992 and CVE-2009-0927 look file since both have metasploit exploits. Leveraging the vFeed methods `get_cve` and `get_msf`, you'll learn that they are suitable to craft a malicious pdf.
  
+<pre><code> python vfeecli get_cve CVE-2008-2992
+
+[cve_description]: Stack-based buffer overflow in Adobe Acrobat and Reader 8.1.2 and earlier allows remote attackers to execute arbitrary code via a PDF file that calls the util.printf JavaScript function with a crafted format string argument, a related issue to CVE-2008-1104.
+[cve_published]: 2008-11-04T13:29:47.667-05:00
+[cve_modified]: 2013-08-27T02:03:01.633-04:00
+
+python vfeedcli.py get_msf CVE-2008-2992
+ ------- 
+[msf_id]: adobe_utilprintf.rb
+[msf_title]: Adobe util.printf() Buffer Overflow
+[msf_file]: metasploit-framework/modules/exploits/windows/fileformat/adobe_utilprintf.rb
+
+[stats] 1 Metasploit Exploits/Plugins
+ 
+python vfeedcli.py get_msf CVE-2009-0927
+ ------- 
+[msf_id]: adobe_geticon.rb
+[msf_title]: Adobe Collab.getIcon() Buffer Overflow
+[msf_file]: metasploit-framework/modules/exploits/windows/fileformat/adobe_geticon.rb
+
+[stats] 1 Metasploit Exploits/Plugins
+</code></pre>
+
+
