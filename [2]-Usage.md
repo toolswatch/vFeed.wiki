@@ -246,15 +246,26 @@ The XML file is easy to interpret and contains different sections
 
 ##### Searching for occurrences
 
+The search class has been introduced with the version 0.5.0. It uses basic search techniques (only one keyword cve or cpe) but looks very promising especially when it comes to digging into CPEs information. In fact, this class will evolve into a more decent and sophisticated CPE api with support of more methods (as the CVE one)
+
+For now, it could be useful to search for CPEs and CVE with levegaring the existence of exploits (Metasploit and ExploitDB). In fact, the search method acts like a decision maker and the trigger is the availability of exploits. 
+
+_One more thing, you need to be familiar with the CPE (Common Platform Enumeration) syntaxes. If you are not, it's never late to learn something new. Point your browser here (http://cpe.mitre.org/specification/#naming)_
+
 <pre><code> python vfeedcli.py search CVE-2014-0160
 </code></pre>
 
  <pre><code>[+] Querying information for CVE-2014-0160 ...
-	[-] The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information from process memory via crafted packets that trigger a buffer over-read, as demonstrated by reading private keys, related to d1_both.c and t1_lib.c, aka the Heartbleed bug.
+	[-] The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g ....
 	[!] 2 Metasploit Exploit(s) Found
 	[!] 4 Exploit DB sploits Found
 
 [INFO] Try vfeedcli.py export CVE-2014-0160 for more information !!
 </code></pre>
+
+As shown above, the method returns CVE information and leverage the availability of exploits. As a matter of fact, the ’get_cve’ and ’get_msf’  may give the same level of information. As for myself, i would prefer to export the CVE, when it is available in the db, into the vFeed XML format. 
+
+Now let's see how we can leverage the search to get CPEs information. For this first example, i choose an Industrial Switch RuggedCom. 
+
 
  
