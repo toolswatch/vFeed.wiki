@@ -1,6 +1,6 @@
-> Documentation version 0.4
+> Documentation version 0.5
 
-> Applied to version beta 0.4.0 and above (until otherwise noted)
+> Applied to version beta 0.5.0 and above (until otherwise noted)
 
 vFeed methods are invoked either by using the `vfeedcli.py` command line script or directly from your scripts or programs. From a simplicity perspective, the methods are categorized as following:
 
@@ -16,8 +16,8 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_scip : retrieve the information related to the SCIP database (owned by scip.ch)
 * get_osvdb : retrieve information related to OSVDB (Open Source Vulnerability DB)
 * get_certvn : retrieve information related to advisories issued by the CERT-VN
-* get_iavm : retrieve information related to DISA/IAVM (Information Assurance Vulnerability Management) issued by DoD
 * get_bid : retrieve information related to SecurityFocus Identifier
+* get_iavm : retrieve information related to DISA/IAVM (Information Assurance Vulnerability Management) issued by DoD
 
 ### Risk:
 * get_risk : Calculate the risk related to a CVE in accordance with the CVSS scores.
@@ -42,15 +42,20 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_oval : enumerate the OVAL ids that could be leveraged to check for the vulnerability reported by the CVE. The OVAL interpreter (oval.mitre.org) or any OVAL compliant tool can be used to do so
 * get_nessus : retrieve the Nessus plugins ids with their script names. Nessus scanner  is used to scan for the identified vulnerability.
 * get_openvas : retrieve the OpenVAS plugins ids with their script names. the OpenVAS scanner is used to scan for the identified vulnerability
+* get_nmap : retrieve the Nmap NSE file name and category. the Nmap Port scanner is used to scan TCP/IP protocols and some vulnerabilities as well using the NSE engine.
 
 ### Exploitation:
 * get_milw0rm : despite the fact this method is outdated for the newest CVEs but may still be useful for CVEs issued prior to 2009 
 * get_edb : retrieve the exploit-db, the exploit file name and link. 
 * get_saint : retrieve the exploit id and link from Saint Corporation. This is just informational since you have to get a commercial license for SaintExploit.
 * get_msf : retrieve the appropriate information about the metasploit exploit or plugin.
+* get_d2 : retrieve the information about the DSquare Elliot Web Exploitation Framework 
 
 ### XML Export:
 * export : export to vFeed XML format.
+
+### Search:
+* search : the search method offers the capability to ferret for CVE and CPEs occurrences.
 
 ### Update:
 * update: Update the vFeed.db cross linked vulnerability database 
