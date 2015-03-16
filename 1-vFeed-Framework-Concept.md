@@ -71,3 +71,14 @@ The following documentation is not guide to learn security standards. As a resul
 The XML-based output is the flagship and the "raison d'être" of the vFeed project. The vocabulary syntax is easy to understand by human & systems.
 
 Here is a vFeed XML sample output of [CVE-2008-1447] (http://www.toolswatch.org/vfeed/CVE_2008_1447.xml)
+
+### vFeed Common Vulnerabilities and Exposures (CVE) Compatibility Statement
+===
+
+The vFeed.db Aggregated Vulnerability Database Community relies solely on CVE Identifiers to allow researchers and users to cross link vulnerabilities with different vulnerability databases and third party references. Each vulnerability in the database will contain a CVE Identifier alongside other attributes collected and aggregated to offer more accurancy and extensability. 
+The CVE number will be displayed within the vFeed XML proprietary format or by leveraging the multiple methods and functions.
+
+
+The Common Vulnerabilities and Exposures (CVE®) is a dictionary of common names (i.e., CVE Identifiers) for publicly known information security vulnerabilities. CVE’s common identifiers make it easier to share data across separate network security databases and tools, and provide a baseline for evaluating the coverage of an organization’s security tools. For further information see: https://cve.mitre.org/about/(https://cve.mitre.org/about)
+
+The Common Vulnerabilities and Exposures (CVE®) Compatibility Program provides for a tool, service, Web site, database, or advisory / alert that uses CVE identifiers in a way that allows it to cross-link with other repositories that use CVE identifiers to be reviewed and registered as "CVE-Compatible."
