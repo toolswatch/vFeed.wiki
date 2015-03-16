@@ -74,6 +74,7 @@ Here is a vFeed XML sample output of [CVE-2008-1447] (http://www.toolswatch.org/
 
 ### vFeed Common Vulnerabilities and Exposures (CVE) Compatibility Statement
 ===
+[](https://nvd.nist.gov/NVDLegacy/media/NVDLegacyMedia/images/leftbar/cve.jpg)
 
 The vFeed.db Aggregated Vulnerability Database Community relies solely on CVE Identifiers to allow researchers and users to cross link vulnerabilities with different vulnerability databases and third party references. Each vulnerability in the database will contain a CVE Identifier alongside other attributes collected and aggregated to offer more accurancy and extensability. 
 The CVE number will be displayed within the vFeed XML proprietary format or by leveraging the multiple methods and functions.
