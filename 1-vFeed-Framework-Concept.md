@@ -72,6 +72,15 @@ The XML-based output is the flagship and the "raison d'être" of the vFeed proje
 
 Here is a vFeed XML sample output of [CVE-2008-1447] (http://www.toolswatch.org/vfeed/CVE_2008_1447.xml)
 
+### vFeed Open Vulnerability and Assessment Language (OVAL) Adoption Statement
+===
+![](https://oval.mitre.org/images/masthead-2014.jpg)
+
+Open Vulnerability and Assessment Language (OVAL®) is an international, information security, community effort to promote open and publicly available security content, and to standardize the transfer of this information across the entire spectrum of security tools and services. OVAL includes a language used to encode system details, and an assortment of content repositories held throughout the community. The language standardizes the three main steps of the assessment process: representing configuration information of systems for testing; analyzing the system for the presence of the specified machine state (vulnerability, configuration, patch state, etc.); and reporting the results of this assessment. The repositories are collections of publicly available and open content that utilize the language.
+
+vFeed is declared to Mitre Organization to comply with the OVAL adoption program ( https://oval.mitre.org/adoption/ ) as part of its correlation and aggregation capability. As a result, vFeed consumes the OVAL XML definitions, extract and map variables to expand the CVEs metadata. 
+
+
 ### vFeed Common Vulnerabilities and Exposures (CVE) Compatibility Statement
 ===
 ![](http://cve.mitre.org/compatible/questionnaires/certificates/166.jpg)
