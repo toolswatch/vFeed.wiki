@@ -74,7 +74,7 @@ Here is a vFeed XML sample output of [CVE-2008-1447] (http://www.toolswatch.org/
 
 ### vFeed Open Vulnerability and Assessment Language (OVAL) Adoption Statement
 ===
-![](https://oval.mitre.org/images/masthead-2014.jpg)
+![](http://oval.mitre.org/images/masthead-2014.jpg)
 
 Open Vulnerability and Assessment Language (OVAL®) is an international, information security, community effort to promote open and publicly available security content, and to standardize the transfer of this information across the entire spectrum of security tools and services. OVAL includes a language used to encode system details, and an assortment of content repositories held throughout the community. The language standardizes the three main steps of the assessment process: representing configuration information of systems for testing; analyzing the system for the presence of the specified machine state (vulnerability, configuration, patch state, etc.); and reporting the results of this assessment. The repositories are collections of publicly available and open content that utilize the language.
 
