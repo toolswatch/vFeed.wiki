@@ -72,6 +72,12 @@ The XML-based output is the flagship and the "raison d'être" of the vFeed proje
 
 Here is a vFeed XML sample output of [CVE-2008-1447] (http://www.toolswatch.org/vfeed/CVE_2008_1447.xml)
 
+### vFeed JSON-based exportable output
+===
+vFeed API since version 0.6 has the ability to export data into JSON output format. It makes the information more easier to be integrated and exploited by other tools. 
+
+Here is a vFeed JSON sample output of [CVE-2014-0160] (http://www.toolswatch.org/vfeed/CVE_2014_0160.json)
+
 ### vFeed Open Vulnerability and Assessment Language (OVAL) Adoption Statement
 ===
 ![](http://oval.mitre.org/images/masthead-2014.jpg)
