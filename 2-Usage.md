@@ -1,54 +1,49 @@
-> Documentation version 0.5.0
+> Documentation version 0.6.0
 
-> Applied to version beta 0.5.0  and above (until otherwise noted)
+> Applied to version beta 0.6.0  and above (until otherwise noted)
 
 vFeed project consists of a python library to either use as a module, called from your software, or directly from command line. In addition to the library, an SQLite database that stores different mapping tables is also provided.
 Bear in mind that it is always possible to develop your own API in another language. At the time of this writing, the only available library is written in python. The reasons for this choice are various:
 
-* Python is a quite easy to learn and I count on skilled developers and contributors to optimize and to extend the functionalities.
-* Numerous security tools are developed in python or can easily import plugins in python. So it will be no hard task to implement the various methods that come with vFeedApi.
-* Easily integrated with pentesting frameworks (Kali, BackTrack, Samurai,pwnpad ..). In fact, those Linux distrib got all the dependencies needed to make vFeed running without any issue.
+* Python is a quite easy to learn and I hope that other skilled developers and contributors will help to optimize and to extend the features.
+* Numerous security tools are developed in python or can easily import plugins in this language. Therefore, it will be easier to implement the various methods that come with vFeed Python Api.
+* It is written to be integrated with other pentesting frameworks such as Kali, Samurai, NetHunter, FruityWifi etc. In fact, those Linux distrib got all the dependencies needed to make vFeed running without any issue.
 
-The following sample scripts will highlight the way you should use vFeedApi library. For more information about the available methods and what results they return, please refer to [https://github.com/toolswatch/vFeed/wiki/vFeed-methods](vFeed Methods) . It discusses the requirements in detail.
+For more information about the available methods and what results they return, please refer to [https://github.com/toolswatch/vFeed/wiki/vFeed-methods](vFeed Methods). It discusses the requirements in detail.
 
-With the version beta 0.3.x, 2 new classes are introduced:
+With the newest **API 0.6.0**, the code was completely reviewed and refactored. It introduces several changes. The  `api_calls.py` python script highlights how the main methods could be leveraged from your scripts. Otherwise, `vfeedcli.py -h` displays the help. 
 
-* **vFeedInfo()**: consists of a set of methods returning information about vFeed project as well as version, update status, authors, license etc. At this time, few methods are implemented (get_version, get_owner). As this is not the main class to focus on, i will skip it for now. vFeedInfo is imported from [`vfeed\info.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/info.py)
-* **vFeed(**): The class used to interact with methods. It consists of average 30 methods each could be invoked separately. The total number of methods may increase very quickly. So keep an eye on documentation update and announcement. Anyway, the code source is self-explanatory and easy to read. vFeed is imported from [`vfeed\api.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py)
-* **vFeedXML(**): the flagship class for generating th vFeed XML format. It has been introduced with version 0.4.0. Read the code here [`vfeed\exportxml.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/exportxml.py)
-* **vFeedUpdate(**): Now updating the vulnerability database vFeed.db is no more using the script `vfeed_update.py`. In fact, the script was refactored as a class [`vfeed\update.py`](https://github.com/toolswatch/vFeed/blob/master/vfeed/update.py). It has been introduced with the version 0.4.7 
+In order to ensure a complete compliance with services and tools that already rely on vFeed.db database to extract information, the vFeed.db community database structure was not modified.
 
-With the versions beta 0.4.8 and 0.5.0, 2 additional classes are introduced:
-* **vFeedStats()**: consists of a set of 2 methods returning statistics about the vfeed.db: `get_stats` and `get_latest`. The main purpose of the latter methods is to enumerate information about the total references (CVEs, CWEs, Patches, scripts..) and give list of the latest CVEs. 
-* **vFeedSearch()**: This is the first attempt to introduce a search capability in vFeed. For now, this class handles CVE and CPE. It is imported from [`vfeed\search.py`]. This class may evolve later to give birth to a more sophisticated CPE class (as the api.py for CVEs). 
-
-### vFeed is reported working on the following platforms:
+### vFeed was reported perfectly working on a large wide plethora of platforms:
 ===
 * MAC OS X 10.6 and above
-* Microsoft all versions with portable python 2.7.5
+* Microsoft all versions with portable python 2.7.x
 * [Kali Linux](http://www.kali.org/)
 * [BackTrack](http://www.backtrack-linux.org)
+* [Kali Linux NetHunter](http://www.nethunter.com/)
 * [Ubuntu 12.04 LTS](http://www.ubuntu.com/‎)
+* [FruityWifi](http://www.fruitywifi.com)
 * [The ArchAssault penetration testing distribution] (https://archassault.org/packages/archassault/any/vfeed-git/)
 * [PwnPad official ](http://pwnieexpress.com/products/pwnpad) and [Pwnpad Community] (http://www.toolswatch.org/2013/05/installing-my-own-pwnpad-community-for-fun-and-for-less-than-300/)
 
-> Nota: if you have succeeded to make vFeed running without trouble in other OS than the listed above, please let me know at `hacker at toolswatch dot org` or open ticket (use enhancement label)
+> Nota: if you have succeeded to make vFeed running without trouble in other OSes than listed above, please let me know at `hacker at toolswatch dot org`.
 
 ### Installation
 
-Installing vFeed could be easily achieved using git commands.
+Installing vFeed could be achieved using the following git command:
 
 `git clone https://github.com/toolswatch/vFeed.git`
 
 **or**
 
-downloading a zipped version of the master repository from this location >> [https://github.com/toolswatch/vFeed/archive/master.zip](https://github.com/toolswatch/vFeed/archive/master.zip)
+By downloading a zipped version of the master repository from this location >> [https://github.com/toolswatch/vFeed/archive/master.zip](https://github.com/toolswatch/vFeed/archive/master.zip)
 
 ### Prerequisites
 
-As explained above, vFeed consists of python libraries and a SQLite database (vfeed.db) that stores the multiple mapping tables with associated data. Therefore, the database is a mandatory masterpiece of the vFeed concept.
+As explained above, vFeed consists of python libraries and a SQLite database (vFeed.db) that stores the multiple mapping tables with the associated metadata. Therefore, the database is a mandatory masterpiece of the vFeed framework.
 
-First time, after downloading the vFeed code source, invoking the methods by any means (see below) will raise the following error:
+First time, and after retrieving the vFeed code source, invoking the methods by any means (see below) will raise the following error:
 
 <pre><code>[error] vfeed.db is missing.
 [db_error] use "./vfeedcli.py update" to retrieve a fresh copy of the database http://www.toolswatch.org/vfeed/
