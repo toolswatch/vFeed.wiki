@@ -2,22 +2,24 @@
 
 > Applied to version beta 0.6.0  and above (until otherwise noted)
 
-vFeed project consists of a python library to either use as a module, called from your software, or directly from command line. In addition to the library, an SQLite database that stores different mapping tables is also provided.
-Bear in mind that it is always possible to develop your own API in another language. At the time of this writing, the only available library is written in python. The reasons for this choice are various:
+vFeed Frameword consists of a python API library to either use as a module, called from your software, or directly from command line. In addition to the library, an SQLite database that stores different mapping tables is also provided.
+
+Bear in mind that it is always possible to develop your own API in another language. At the time of this writing, the only official library is written in python. The reasons for this choice are various:
 
 * Python is a quite easy to learn and I hope that other skilled developers and contributors will help to optimize and to extend the features.
-* Numerous security tools are developed in python or can easily import plugins in this language. Therefore, it will be easier to implement the various methods that come with vFeed Python Api.
-* It is written to be integrated with other pentesting frameworks such as Kali, Samurai, NetHunter, FruityWifi etc. In fact, those Linux distrib got all the dependencies needed to make vFeed running without any issue.
+* Numerous security tools are developed in python or can easily import plugins in this language. Therefore, it will be easier to implement the methods that come with vFeed Framework API.
+* It is written to be deployed with other pentesting distribution such as Kali, Samurai, NetHunter, FruityWifi etc. In fact, those Linux distribs have all the dependencies needed to make vFeed running without issues.
 
 For more information about the available methods and what results they return, please refer to [https://github.com/toolswatch/vFeed/wiki/vFeed-methods](vFeed Methods). It discusses the requirements in detail.
 
 With the newest **API 0.6.0**, the code was completely reviewed and refactored. It introduces several changes. The  `api_calls.py` python script highlights how the main methods could be leveraged from your scripts. Otherwise, `vfeedcli.py -h` displays the help. 
 
-In order to ensure a complete compliance with services and tools that already rely on vFeed.db database to extract information, the vFeed.db community database structure was not modified.
+In order to ensure a complete compliance with services and tools that already rely on vFeed.db (The Correlated Community Vulnerability and Threat Database) to extract information, the database structure was not modified.
 
-### vFeed was reported perfectly working on a large wide plethora of platforms:
+### vFeed was reported perfectly working on a wide plethora of platforms:
 ===
-* MAC OS X 10.6 and above
+* Unix-based systems with python 2.7.x
+* MAC OS X all versions
 * Microsoft all versions with portable python 2.7.x
 * [Kali Linux](http://www.kali.org/)
 * [BackTrack](http://www.backtrack-linux.org)
@@ -45,8 +47,7 @@ As explained above, vFeed consists of python libraries and a SQLite database (vF
 
 First time, and after retrieving the vFeed code source, invoking the methods by any means (see below) will raise the following error:
 
-<pre><code>[error] vfeed.db is missing.
-[db_error] use "./vfeedcli.py update" to retrieve a fresh copy of the database http://www.toolswatch.org/vfeed/
+<pre><code>WARNING - vfeed.db is missing.
 </code></pre>
 
 You have either 2 ways to get a fresh copy of the vfeed.db
