@@ -2,7 +2,7 @@
 
 > Applied to version beta 0.6.0  and above (until otherwise noted)
 
-vFeed Frameword consists of a python API library to either use as a module, called from your software, or directly from command line. In addition to the library, an SQLite database that stores different mapping tables is also provided.
+vFeed Frameword consists of a python API library to either use as a module, called from your software or directly from command line. In addition to the library, a SQLite database that stores different mapping tables is also provided.
 
 Bear in mind that it is always possible to develop your own API in another language. At the time of this writing, the only official library is written in python. The reasons for this choice are various:
 
@@ -43,63 +43,194 @@ By downloading a zipped version of the master repository from this location >> [
 
 ### Prerequisites
 
-As explained above, vFeed consists of python libraries and a SQLite database (vFeed.db) that stores the multiple mapping tables with the associated metadata. Therefore, the database is a mandatory masterpiece of the vFeed framework.
+As explained above, vFeed consists of a python library and a SQLite database (vFeed.db) that stores the multiple mapping tables with the associated metadata. Therefore, the database is a mandatory masterpiece of the vFeed framework.
 
-First time, and after retrieving the vFeed code source, invoking the methods by any means (see below) will raise the following error:
+First time, and after retrieving the vFeed API code source, invoking the methods by any means (see below) will raise the following error:
 
 <pre><code>WARNING - vfeed.db is missing.
 </code></pre>
 
-You have either 2 ways to get a fresh copy of the vfeed.db
-* **Automated**: Using the method`python vfeedcli.py update`. It will connect to the primary repository and download a compressed file (tar.gz). Do not interrupt the process. The database should be available unless an exception is raised. If so, consider opening a ticket and describe as detailed as possible the issue.
-* **Manual**: Download the database manually from the primary location >> [http://www.toolswatch.org/vfeed/vfeed.db.tgz] (http://www.toolswatch.org/vfeed/vfeed.db.tgz). Extract it into the root directory of your vFeed package.
-
+You have 2 ways to get a fresh copy of the vfeed.db:
+* **Automated**: Using the method`python vfeedcli.py -u or python vfeedcli.py --update`. It will connect to the primary repository and download a compressed file (tar.gz). Do not interrupt the process. The database should be available unless an exception is raised. If so, consider opening a ticket and describe as detailed as possible the issue. (The support of proxy will be implemented shortly)  
+* **Manual**: Pointing your browser to the primary database location >> [http://www.toolswatch.org/vfeed/vfeed.db.tgz] (http://www.toolswatch.org/vfeed/vfeed.db.tgz). Then extract it into the root directory of your vFeed API.
 
 ### Invoking as API
 ===
-The `vfeed_calls_samples.py` demonstrates the ability to call a method, which will be querying the data from your own programs/scripts by importing the appropriate library. Let’s see how it operates through some examples.
+The `api_calls.py` demonstrates the ability to call a method, which will be querying the data from your own programs/scripts by importing the appropriate library. Let’s see how it operates through some examples.
 
 ##### Creating the instance
 
-The following code shows how to create a vFeed class instance.
+Before digging into importing the classes, the newest **API v0.6.0** comes with few changes. In fact, the oldest `api.py` has been splitted into 7 classes for the sake of simplicity and code readibility. The new introduced classes are:
+* `lib.core.methods.info.py`: Used to render information about CVE alongside other open standards (CWE, CPE, CAPEC).
+* `lib.core.methods.ref.py`: Can be leveraged to get information about references and cross-linked sources (IAVM, SCIP..)
+* `lib.core.methods.risk.py`: Used to display the CVSS v2 and severity. 
+* `lib.core.methods.patches.py`: Mostly used to enumerate hotfixes from 3rd party vendors such as Microsoft, Redhat, Suse etc
+* `lib.core.methods.scanners.py` : Leveraged to list information about scanners scripts related to CVEs such as Nessus, OpenVAS .. 
+* `lib.core.methods.exploit.py` : Used to list information about exploits PoC related to CVEs such as Metasploit, Exploit-DB .. 
+* `lib.core.methods.rules.py` : Can be leveraged to display the IDS/IPS rules to prevent from the attack such as Snort or Suricata 
 
-<pre><code>from vfeed import vFeed
-cve_found_scanner= "CVE-2008-1447"
-vfeed = vFeed(cve)
+With every class comes a set of methods. The best way to know about all methods related with a class, apart from the documentation, is to list them using the following command line:
+
+<pre><code>python vfeedcli.py --list
 </code></pre>
 
-For now and onward, the vfeed instance will be invoked with the appropriate method.
+<pre><code>Methods related to Class:  CveExploit
+        |--> get_d2
+        |--> get_edb
+        |--> get_milw0rm
+        |--> get_msf
+        |--> get_saint
+Methods related to Class:  CveInfo
+        |--> get_capec
+        |--> get_category
+        |--> get_cpe
+        |--> get_cve
+        |--> get_cwe
+Methods related to Class:  CvePatches
+        |--> get_aixapar
+        |--> get_cisco
+        |--> get_debian
+        |--> get_fedora
+        |--> get_gentoo
+        |--> get_hp
+        |--> get_kb
+        |--> get_mandriva
+        |--> get_ms
+        |--> get_redhat
+        |--> get_suse
+        |--> get_ubuntu
+        |--> get_vmware
+Methods related to Class:  CveRef
+        |--> get_bid
+        |--> get_certvn
+        |--> get_iavm
+        |--> get_osvdb
+        |--> get_refs
+        |--> get_scip
+Methods related to Class:  CveRisk
+        |--> get_cvss
+        |--> get_severity
+        |--> top_alert
+Methods related to Class:  CveRules
+        |--> get_snort
+        |--> get_suricata
+Methods related to Class:  CveScanners
+        |--> get_nessus
+        |--> get_nmap
+        |--> get_openvas
+        |--> get_oval
+Methods related to Class:  ExportJson
+        |--> json_dump
+</code></pre>
+
+
+The following code shows how to create a vFeed class instance and retrieve basic information related to a CVE:
+
+<pre><code>from lib.core.methods import CveInfo
+cve = "CVE-2014-0160"
+info = CveInfo(cve).get_cve()
+print info
+</code></pre>
+
+The output and since the newest API 0.6.0 is no more a dictionary but a JSON content. The previous `CveInfo(cve).get_cve()` will return the following output:
 
 ##### Calling get_cve()
-<pre><code>cveInfo = vfeed.get_cve()
-print 'description: ' , cveInfo['summary']
-print 'published date: ', cveInfo['published']
-print 'modified date: ', cveInfo['modified']
+<pre><code>[
+    {
+        "url": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2014-0160", 
+        "summary": "The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information from process memory via crafted packets that trigger a buffer over-read, as demonstrated by reading private keys, related to d1_both.c and t1_lib.c, aka the Heartbleed bug.", 
+        "id": "CVE-2014-0160", 
+        "modified": "2015-03-31T21:59:12.967-04:00", 
+        "published": "2014-04-07T18:55:03.893-04:00"
+    }
+]
 </code></pre>
 
-This method returns a dictionary with 3 keys: summary, published and modified.
+This method returns a JSON content with 5 keys: summary, url, id, published and modified.
+In case the CVE is not available yet, you will get this nice warning message:
 
-The result will look like
+<pre><code>[!] CVE-2014-0155560 is missed from vFeed Database
+[+] Your database is maybe not up-to-date. run `vfeedcli.py --update`
+</code></pre>
 
-**description**:  The DNS protocol, as implemented in (1) BIND 8 and 9 before 9.5.0-P1, 9.4.2-P1, and 9.3.5-P1; (2) Microsoft DNS in Windows 2000 SP4, XP SP2 and SP3, and Server 2003 SP1 and SP2; and other implementations allow remote attackers to spoof DNS traffic via a birthday attack that uses in-bailiwick referrals to conduct cache poisoning against recursive resolvers, related to insufficient randomness of DNS transaction IDs and source ports, aka "DNS Insufficient Socket Entropy Vulnerability" or "the Kaminsky bug."
+The `lib.core.methods.info.py` class comes with 5 methods that could be leveraged to dig into CVE information.
+* get_capec
+* get_category
+* get_cpe
+* get_cve
+* get_cwe
 
-**published date**:  2008-07-08T19:41:00.000-04:00
+Similarly we can use the following code to list all the platforms (targets or CPEs) vulnerable to CVE-2014-0160 :
 
-**modified date**:  2013-05-14T22:39:33.470-04:00
+<pre><code>from lib.core.methods import CveInfo
+cve = "CVE-2014-0160"
+targets = CveInfo(cve).get_cpe()
+print targets
+print "Total of CPEs found is:", len(json.loads(targets))
+</code></pre>
 
+The result is:
+<pre><code>[
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1:beta2"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1a"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1:beta3"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1:beta1"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1e"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1d"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1c"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1b"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.2:beta1"
+    }, 
+    {
+        "id": "cpe:/a:openssl:openssl:1.0.1f"
+    }
+]
+Total of CPEs found is: 11
+</code></pre>
 
-##### Calling get_cvss()
-<pre><code>cvssScore = vfeed.get_cvss()
-if cvssScore:
-    print 'base score:', cvssScore['base']
-    print 'impact score:', cvssScore['impact']
-    print 'exploit score:', cvssScore['exploit']
-    print 'AV (access vector):', cvssScore['access_vector']
-    print 'AC (access complexity):', cvssScore['access_complexity']
-    print 'Au (authentication):', cvssScore['authentication']
-    print 'C (confidentiality impact):', cvssScore['confidentiality_impact']
-    print 'I (integrity impact):', cvssScore['integrity_impact']
-    print 'A (availability impact):', cvssScore['availability_impact']
+Note, that I used `len(json.loads(targets))` to display the total of the CPEs found. It is a good trick for statistics. The total is not included into the JSON content. 
+
+Now, let's leverage another class (let's say we want to check about the CVSS and severity). The class to use in this case is `lib.core.methods.risk.py`:
+
+<pre><code>from lib.core.methods import CveRisk
+cve = "CVE-2014-0160"
+cvss = CveRisk(cve).get_cvss()
+print cvss
+</code></pre>
+
+<pre><code>[
+    {
+        "access complexity": "low", 
+        "access vector": "network", 
+        "authentication": "none", 
+        "availability impact": "none", 
+        "base": "5.0", 
+        "confidentiality impact": "partial", 
+        "exploit": "10.0", 
+        "impact": "2.9", 
+        "integrity impact": "none"
+    }
+]
 </code></pre>
 
 This method returns a dictionary with 9 keys : base, impact, exploit and vectors (access_vector, access_complexity, authentication, confidentiality_impact, integrity_impact and availability_impact). 
