@@ -123,7 +123,6 @@ Methods related to Class:  ExportJson
         |--> json_dump
 </code></pre>
 
-
 The following code shows how to create a vFeed class instance and retrieve basic information related to a CVE:
 
 <pre><code>from lib.core.methods import CveInfo
@@ -163,6 +162,7 @@ The `lib.core.methods.info.py` class comes with 5 methods that could be leverage
 Similarly we can use the following code to list all the platforms (targets or CPEs) vulnerable to CVE-2014-0160 :
 
 <pre><code>from lib.core.methods import CveInfo
+import json
 cve = "CVE-2014-0160"
 targets = CveInfo(cve).get_cpe()
 print targets
@@ -208,7 +208,9 @@ The result is:
 Total of CPEs found is: 11
 </code></pre>
 
-Note, that I used `len(json.loads(targets))` to display the total of the CPEs found. It is a good trick for statistics. The total is not included into the JSON content. 
+Note, that I used `len(json.loads(targets))` to display the total of the CPEs found. It is a good trick for statistics. The total is not included into the JSON content. Note that json library must be imported using `import json`
+
+##### Calling get_cvss()
 
 Now, let's leverage another class (let's say we want to check about the CVSS and severity). The class to use in this case is `lib.core.methods.risk.py`:
 
@@ -233,33 +235,55 @@ print cvss
 ]
 </code></pre>
 
-This method returns a dictionary with 9 keys : base, impact, exploit and vectors (access_vector, access_complexity, authentication, confidentiality_impact, integrity_impact and availability_impact). 
+This method returns a JSON content with 9 keys : base, impact, exploit and vectors (access vector, access complexity, authentication, confidentiality impact, integrity impact and availability impact).
 
-The results should look like (the following info are related to CVE-2013-3661)
+The CveRisk comes as well with another method get_severity which adds more information to the CVSS. Here is an example:
 
-<pre><code>base score: 4.9
-impact score: 6.9
-exploit score: 3.9
-AV (access vector): local
-AC (access complexity): low
-Au (authentication): none
-C (confidentiality impact): none
-I (integrity impact): none
-A (availability impact): complete 
+<pre><code>from lib.core.methods import CveRisk
+cve = " CVE-2008-4250"
+severity = CveRisk(cve).get_severity()
+print severity
 </code></pre>
 
-The sample code [`vfeed_calls_samples.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed_calls_samples.py) highlights how each method is called with the expected returned values.
+The JSON output is:
+<pre><code>[
+    {
+        "CVSS v2": [
+            {
+                "impact": "10.0", 
+                "access complexity": "low", 
+                "confidentiality impact": "complete", 
+                "exploit": "10.0", 
+                "authentication": "none", 
+                "access vector": "network", 
+                "base": "10.0", 
+                "integrity impact": "complete", 
+                "availability impact": "complete"
+            }
+        ], 
+        "severity": "High", 
+        "Top alert": [
+            {
+                "id": "CWE-691", 
+                "title": "Insufficient Control Flow Management"
+            }
+        ], 
+        "Top vulnerable": true
+    }
+]</code></pre>
 
-##### Exporting XML with export()
 
-First, you have to create a new instance as the export function is now a separate class.
 
-The following code shows how to create a vFeedXML() class instance.
+##### Exporting JSON with export()
 
-<pre><code>from vfeed import vFeed
-cve_found_scanner= "CVE-2008-1447"
-vfeed = vFeedXML(cve_found_scanner)
-vfeed.export()
+First, you have to create a new instance with the appropriate class.
+
+The following code shows how to create a ExportJson() class instance.
+
+<pre><code>from lib.core.methods ExportJson
+cve = "CVE-2004-0990"
+export = ExportJson(cve).json_dump()
+print export
 </code></pre>
 
 You should then have a file called `CVE_2008_1447.xml`
