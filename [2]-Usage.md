@@ -159,6 +159,7 @@ The `lib.core.methods.info.py` class comes with 5 methods that could be leverage
 * get_cve
 * get_cwe
 
+##### Calling get_cpe()
 Similarly we can use the following code to list all the platforms (targets or CPEs) vulnerable to CVE-2014-0160 :
 
 <pre><code>from lib.core.methods import CveInfo
@@ -208,7 +209,7 @@ The result is:
 Total of CPEs found is: 11
 </code></pre>
 
-Note, that I used `len(json.loads(targets))` to display the total of the CPEs found. It is a good trick for statistics. The total is not included into the JSON content. Note that json library must be imported using `import json`
+Note, that I used `len(json.loads(targets))` to display the total of the CPEs found. It is a good trick for statistics. The total is not included into the JSON content. However, the json library must be imported using `import json`.
 
 ##### Calling get_cvss()
 
@@ -272,21 +273,26 @@ The JSON output is:
     }
 ]</code></pre>
 
+Top vulnerable means CVSS base, impact and exploit are set to 10.0.
 
-
-##### Exporting JSON with export()
+##### Exporting JSON
 
 First, you have to create a new instance with the appropriate class.
 
 The following code shows how to create a ExportJson() class instance.
 
 <pre><code>from lib.core.methods ExportJson
-cve = "CVE-2004-0990"
+cve = "CVE-2014-0160"
 export = ExportJson(cve).json_dump()
 print export
 </code></pre>
 
-You should then have a file called `CVE_2008_1447.xml`
+The JSON will look like the [following](http://www.toolswatch.org/vfeed/CVE_2014_0160.json)
+
+
+##### Exporting XML 
+
+Will be updated sooner.
 
 ### Command-line based 
 
