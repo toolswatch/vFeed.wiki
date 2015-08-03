@@ -287,7 +287,7 @@ export = ExportJson(cve).json_dump()
 print export
 </code></pre>
 
-The JSON will look like the [following](http://www.toolswatch.org/vfeed/CVE_2014_0160.json)
+The JSON content will look like the [following](http://www.toolswatch.org/vfeed/CVE_2014_0160.json)
 
 
 ##### Exporting XML 
@@ -298,171 +298,139 @@ Will be updated sooner.
 
 vFeed is easily integrated with pentesting labs environment such as Kali, Watobo, Samurai or any OS/device with Python 2.7 such as pwnpad or beaglebone. For this reason, it could be invoked from a command-line. [`vfeedcli.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeedcli.py) is available for this purpose. 
 
-Just run the `vfeedcli.py` in your terminal (linux or windows) without any arguments. A simple help will quickly indicate the 2 arguments are mandatory.
+Just run the `python vfeedcli.py -h` in your terminal. A simple help will quickly indicate how to use vFeed.
 
-<pre><code>-----------------------------------------------------------------------------
-vFeed - Open Source Cross-linked and Aggregated Local Vulnerability Database
-                                                               version 0.5.0
-                                         https://github.com/toolswatch/vFeed
------------------------------------------------------------------------------
+<pre><code>usage: vfeedcli.py [-h] [-v] [-m Method CVE] [-e type CVE] [-s id]
+                   [--stats get_stats / get_latest] [-u] [--list] [--banner]
 
-[usage 1]: python vfeedcli.py <Method> <CVE>
-
-[info] Available vFeed methods:
-Information  ==> get_cve | get_cpe | get_cwe | get_capec | get_category | get_iavm
-References   ==> get_refs | get_scip | get_osvdb | get_certvn | get_bid
-Risk         ==> get_risk | get_cvss
-Patchs 1/2   ==> get_ms | get_kb | get_aixapar | get_redhat | get_suse | get_debian | get_hp
-Patchs 2/2   ==> get_mandriva | get_cisco | get_ubuntu | get_gentoo | get_fedora | get_vmware
-Assessment   ==> get_oval | get_nmap | get_nessus | get_openvas 
-Defense      ==> get_snort | get_suricata
-Exploitation ==> get_milw0rm | get_edb | get_saint | get_msf | get_d2
-
-----------
-[usage 2]: python vfeedcli.py export <CVE>
-[info]: This method will export the CVE as vFeed XML format
-
-----------
-[usage 3]: python vfeedcli.py search <CVE> | <CPE>
-[info]: This method searches for CVE or CPE. It returns useful information that will help you dig deeper.
-
-----------
-[usage 4]: python vfeedcli.py stats or latest_cve
-[info]: Available stats methods
-Global statistics   ==> get_stats
-Latest Added CVEs   ==> get_latest 
-
-----------
-[Update]: python vfeedcli.py update
-[info]: This method will update the SQLite vfeed database to its latest release
+optional arguments:
+  -h, --help            show this help message and exit
+  -v, --version         show program's version number and exit
+  -m Method CVE, --method Method CVE
+                        Invoking multiple vFeed methods.
+  -e type CVE, --export type CVE
+                        Export to XML or JSON the CVE id
+  -s id, --search id    Search utility for CVE,CPE and CWE
+  --stats get_stats / get_latest
+                        View the vFeed Database statistics
+  -u, --update          Update the vulnerability database
+  --list                Enumerate the list of available methods
+  --banner              Print vFeed banner
 </code></pre>
-
-* **Api Method** : basically these are the methods implemented within the [`vfeed\api.py`] (https://github.com/toolswatch/vFeed/blob/master/vfeed/api.py) which is the main class. The available methods to date are shown above (get_cve ....export)
-* **CVE_id** : this is the [CVE] (http://cve.mitre.org/) which stands or **C**ommon **V**ulnerability **E**numeration identifier (ex: CVE-2013-2324)
 
 ##### Calling get_cve() from command-line
 
-<pre><code> python vfeedcli.py get_cve CVE-2013-1347
+<pre><code> python vfeedcli.py --method get_cve CVE-2013-1347
 </code></pre>
 
 For this example, i called the method `get_cve` to verify **CVE-2013-1347** basic information.
 
 The result values should be: 
-
-* [summary]: Microsoft Internet Explorer 8 does not properly handle objects in memory, which allows remote attackers to execute arbitrary code by accessing an object that (1) was not properly allocated or (2) is deleted, as exploited in the wild in May 2013.
-* [published]: 2013-05-05T07:07:00.527-04:00
-* [modified]: 2013-05-15T23:35:29.683-04:00
-
-##### Calling get_risk() from command-line
-
-<pre><code>python vfeedcli.py get_risk CVE-2013-1347
-
-Severity: High
-Top vulnerablity: False
-PCI compliance: Failed
-is Top alert: Insufficient Control Flow Management 
+<pre><code>[
+    {
+        "url": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-1347", 
+        "summary": "Microsoft Internet Explorer 8 does not properly handle objects in memory, which allows remote attackers to execute arbitrary code by accessing an object that (1) was not properly allocated or (2) is deleted, as exploited in the wild in May 2013.", 
+        "id": "CVE-2013-1347", 
+        "modified": "2013-12-30T23:22:23.870-05:00", 
+        "published": "2013-05-05T07:07:00.527-04:00"
+    }
+]
 </code></pre>
 
-##### Calling get_saint() from command-line
+##### Calling get_nessus() from command-line
 
-<pre><code> python vfeedcli.py get_saint CVE-2013-1347
+<pre><code>python vfeedcli.py --method get_nessus CVE-2013-1347
 </code></pre>
-* [saintexploit_id]: exploit_info/ie_cgenericelement_memory_corruption
-* [saintexploit_title]: Internet Explorer CGenericElement Object Use-after-free Vulnerability
-* [saintexploit_file]: http://www.saintcorporation.com/cgi-bin/exploit_info/ie_cgenericelement_memory_corruption
-* [stats] 1 SaintExploit id(s)
+
+<pre><code[
+    {
+        "family": "Windows", 
+        "file": "smb_kb2847140.nasl", 
+        "id": "66329", 
+        "name": "MS KB2847140: Vulnerability in Internet Explorer 8 Could Allow Remote Code Execution (deprecated)"
+    }, 
+    {
+        "family": "Windows : Microsoft Bulletins", 
+        "file": "smb_nt_ms13-038.nasl", 
+        "id": "66413", 
+        "name": "MS13-038: Security Update for Internet Explorer (2847204)"
+    }
+]
+</code></pre>
+
+<pre><code>[
+    {
+        "family": "Windows", 
+        "file": "smb_kb2847140.nasl", 
+        "id": "66329", 
+        "name": "MS KB2847140: Vulnerability in Internet Explorer 8 Could Allow Remote Code Execution (deprecated)"
+    }, 
+    {
+        "family": "Windows : Microsoft Bulletins", 
+        "file": "smb_nt_ms13-038.nasl", 
+        "id": "66413", 
+        "name": "MS13-038: Security Update for Internet Explorer (2847204)"
+    }
+]
+</code></pre>
 
 ##### Calling get_msf() from command-line
 
-<pre><code> python vfeedcli.py get_msf CVE-2013-1347
+<pre><code> python vfeedcli.py --method get_msf CVE-2013-1347
 </code></pre>
 
-* [msf_id]: ie_cgenericelement_uaf.rb
-* [msf_title]: MS13-038 Microsoft Internet Explorer CGenericElement Object Use-After-Free Vulnerability
-* [msf_file]: metasploit-framework/modules/exploits/windows/browser/ie_cgenericelement_uaf.rb
-* [stats] 1 MSF Exploit id(s)
-
-##### Exporting to vFeed XML format
-
-<pre><code> python vfeedcli.py export CVE-2013-1347
+<pre><code> [
+    {
+        "file": "metasploit-framework/modules/exploits/windows/browser/ie_cgenericelement_uaf.rb", 
+        "id": "ie_cgenericelement_uaf.rb", 
+        "title": "MS13-038 Microsoft Internet Explorer CGenericElement Object Use-After-Free Vulnerability"
+    }
+]
 </code></pre>
 
-* [info] vFeed xml file CVE_2013_1347.xml exported for CVE-2013-1347
+##### Search function
 
-The vFeed XML format is generated and ready to be consumed (using your script) or just edit it (with an XML reader as Firefox or IE).
+The search class has been introduced with the version 0.5.0 and updated with 0.6.0. It uses basic search techniques but looks very promising especially when it comes to digging into CPEs information. In fact, this class will evolve into a more decent and sophisticated CPE api with support of more methods (as the CVE one)
 
-The XML file is easy to interpret and contains different sections
+For now, it could be useful to search for CPEs, CVE, CWE, OVAL and summary. One more thing, you need to be familiar with the CPE (Common Platform Enumeration) syntaxes. If you are not, it's never late to learn something new. Point your browser to CPE Mitre website (http://cpe.mitre.org/specification/#naming)._
 
-* **The Entry ID**: with CVE id, vFeed id, description, issue date and link to the original identifier.
-* **The Vulnerability References**: References related to the CVE
-* **Vulnerable Targets**: Listing of CPE (Common Platform Enumeration)
-* **Risk Scoring Evaluation**: The security status (high, moderate or low), CVSS (base, exploit, impact), Top Vulnerable (True : if CVSS(base, exploit, impact) eq 10 | False : either), PCI Compliance (Passed/Failed)
-* **Patch Management**: Patch References IDs from Vendors
-* **Attack and Weaknesses Categories**: Listing of CWE (Common Weakness Enumeration)
-* **Assessment and security Tests**: Enumeration of all scripts that could be leveraged to check/test the vulnerability (OVAL ids, Nessus Scripts, Exploits (EDB, SaintCorpotation, Metasploit) ....)
-
-##### Searching for occurrences
-
-The search class has been introduced with the version 0.5.0. It uses basic search techniques (only one keyword cve or cpe) but looks very promising especially when it comes to digging into CPEs information. In fact, this class will evolve into a more decent and sophisticated CPE api with support of more methods (as the CVE one)
-
-For now, it could be useful to search for CPEs and CVE with levegaring the existence of exploits (Metasploit and ExploitDB). In fact, the search method acts like a decision maker and the trigger is the availability of exploits. 
-
-_One more thing, you need to be familiar with the CPE (Common Platform Enumeration) syntaxes. If you are not, it's never late to learn something new. Point your browser to CPE Mitre website (http://cpe.mitre.org/specification/#naming)._
-
-<pre><code> python vfeedcli.py search CVE-2014-0160
+<pre><code> python vfeedcli.py -s CVE-2013-1347
 </code></pre>
 
- <pre><code>[+] Querying information for CVE-2014-0160 ...
-	[-] The (1) TLS and (2) DTLS implementations in OpenSSL 1.0.1 before 1.0.1g ....
-	[!] 2 Metasploit Exploit(s) Found
-	[!] 4 Exploit DB sploits Found
+ <pre><code>[+] Querying information for CVE-2013-1347 ...
+Microsoft Internet Explorer 8 does not properly handle objects in memory, which allows remote attackers to execute arbitrary code by accessing an object that (1) was not properly allocated or (2) is deleted, as exploited in the wild in May 2013.
 
-[INFO] Try vfeedcli.py export CVE-2014-0160 for more information !!
+[?] Hint 
+Try:
+ `vfeedcli.py --method get_cve CVE-2013-1347` 
+or
+ `vfeedcli.py --export json_dump CVE-2013-1347`
 </code></pre>
 
-As shown above, the method returns CVE information and leverages the availability of exploits. As a matter of fact, the `get_cve` and `get_msf` may give the same level of information. As for myself, i would prefer to export the CVE into the vFeed XML format. 
+As shown above, the method returns CVE information. As a matter of fact, the `get_cve` may give the same level of information. As for myself, i would prefer to export the CVE into the vFeed XML or JSON format. 
 
 Now let's see how we can leverage the search to get CPEs information. For this first example, i choose an Industrial Switch RuggedCom. The CPEs for Ruggedcom switches maybe look like `cpe:/o:ruggedcom` or `cpe:/o:siemens:ruggedcom_rugged_operating_system`. Let's say your are facing a RuggedCom switch during a pentesting. Here where the search class comes into play. Let's start with the first CPE.
 
-<pre><code> python vfeedcli.py search cpe:/o:ruggedcom
+<pre><code> python vfeedcli.py --search cpe:/o:ruggedcom
 </code></pre>
 
 <pre><code>[+] Querying information for cpe:/o:ruggedcom ...
-	 [-] Total Unique CVEs        [2] 
-	 [-] Total Found CPEs         [6] 
+         [-] Total Unique CVEs        [2] 
+         [-] Total Found CPEs         [6] 
 [+] Gathering information ... 
-	[-] cpe:/o:ruggedcom:ros:3.9
-		[-] CVE-2012-1803 | CVSS Base :8.5
-			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
-			[!] 1 Metasploit Exploit(s) Found
-			[!] 1 Exploit DB sploits Found
-	[-] cpe:/o:ruggedcom:ros:3.8
-		[-] CVE-2012-1803 | CVSS Base :8.5
-			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
-			[!] 1 Metasploit Exploit(s) Found
-			[!] 1 Exploit DB sploits Found
-	[-] cpe:/o:ruggedcom:ros:3.7
-		[-] CVE-2012-1803 | CVSS Base :8.5
-			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
-			[!] 1 Metasploit Exploit(s) Found
-			[!] 1 Exploit DB sploits Found
-	[-] cpe:/o:ruggedcom:ros:3.3
-		[-] CVE-2012-1803 | CVSS Base :8.5
-			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
-			[!] 1 Metasploit Exploit(s) Found
-			[!] 1 Exploit DB sploits Found
-	[-] cpe:/o:ruggedcom:ros:3.2
-		[-] CVE-2012-1803 | CVSS Base :8.5
-			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
-			[!] 1 Metasploit Exploit(s) Found
-			[!] 1 Exploit DB sploits Found
-		[-] CVE-2012-2441 | CVSS Base :8.5
-			[->] RuggedCom Rugged Operating System (ROS) before 3.3 ....
-	[-] cpe:/o:ruggedcom:ros:3.10
-		[-] CVE-2012-1803 | CVSS Base :8.5
-			[->] RuggedCom Rugged Operating System (ROS) 3.10.x and ....
-			[!] 1 Metasploit Exploit(s) Found
-			[!] 1 Exploit DB sploits Found
+        [+] cpe:/o:ruggedcom:ros:3.9
+                |-> CVE-2012-1803
+        [+] cpe:/o:ruggedcom:ros:3.8
+                |-> CVE-2012-1803
+        [+] cpe:/o:ruggedcom:ros:3.7
+                |-> CVE-2012-1803
+        [+] cpe:/o:ruggedcom:ros:3.3
+                |-> CVE-2012-1803
+        [+] cpe:/o:ruggedcom:ros:3.2
+                |-> CVE-2012-1803
+                |-> CVE-2012-2441
+        [+] cpe:/o:ruggedcom:ros:3.10
+                |-> CVE-2012-1803
 </code></pre>
 
 Bingo. Let's see what it says. First, the method does a quick stats and displays the total unique CVEs and CPEs. It will gather all cpe that looks like the input. In SQLite query language, it means i used the like statement. This could be seen as a limitation by some folks since the class supports only 1 keyword. This will be fixed in the coming releases. 
