@@ -1,6 +1,6 @@
-> Documentation version 0.5
+> Documentation version 0.6
 
-> Applied to version beta 0.5.0 and above (until otherwise noted)
+> Applied to version 0.6.0 and above (until otherwise noted)
 
 vFeed methods are invoked either by using the `vfeedcli.py` command line script or directly from your scripts or programs. From a simplicity perspective, the methods are categorized as following:
 
@@ -20,7 +20,7 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_iavm : retrieve information related to DISA/IAVM (Information Assurance Vulnerability Management) issued by DoD
 
 ### Risk:
-* get_risk : Calculate the risk related to a CVE in accordance with the CVSS scores.
+* get_severity : Calculate the risk related to a CVE in accordance with the CVSS scores.
 * get_cvss : retrieve the information related to scores (exploit, impact) and the different CVSS vectors 
 
 ### Patchs:
@@ -45,17 +45,20 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_nmap : retrieve the Nmap NSE file name and category. the Nmap Port scanner is used to scan TCP/IP protocols and some vulnerabilities as well using the NSE engine.
 
 ### Exploitation:
-* get_milw0rm : despite the fact this method is outdated for the newest CVEs but may still be useful for CVEs issued prior to 2009 
+* get_milw0rm : deprecated but entries still in the database for old times sake.
 * get_edb : retrieve the exploit-db, the exploit file name and link. 
 * get_saint : retrieve the exploit id and link from Saint Corporation. This is just informational since you have to get a commercial license for SaintExploit.
 * get_msf : retrieve the appropriate information about the metasploit exploit or plugin.
 * get_d2 : retrieve the information about the DSquare Elliot Web Exploitation Framework 
 
 ### XML Export:
-* export : export to vFeed XML format.
+* xml_json : export to vFeed XML format.
+
+### JSON Export:
+* json_dump : export to vFeed JSON format.
 
 ### Search:
-* search : the search method offers the capability to ferret for CVE and CPEs occurrences.
+* search : the search method offers the capability to ferret for CVE, CPE, CWE and OVAL occurrences.
 
 ### Update:
 * update: Update the vFeed.db cross linked vulnerability database 
