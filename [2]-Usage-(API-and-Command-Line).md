@@ -2,19 +2,18 @@
 
 > Applied to version beta 0.6.0  and above (until otherwise noted)
 
-vFeed Frameword consists of a python API library to either use as a module, called from your software or directly from command line. In addition to the library, a SQLite database that stores different mapping tables is also provided.
+vFeed Framework consists of a python API library to either use as a module, called from your software or directly from command line. In addition to the library, a SQLite database that stores different mapping tables is also provided.
 
 Bear in mind that it is always possible to develop your own API in another language. At the time of this writing, the only official library is written in python. The reasons for this choice are various:
 
-* Python is a quite easy to learn and I hope that other skilled developers and contributors will help to optimize and to extend the features.
 * Numerous security tools are developed in python or can easily import plugins in this language. Therefore, it will be easier to implement the methods that come with vFeed Framework API.
 * It is written to be deployed with other pentesting distribution such as Kali, Samurai, NetHunter, FruityWifi etc. In fact, those Linux distribs have all the dependencies needed to make vFeed running without issues.
 
-For more information about the available methods and what results they return, please refer to [https://github.com/toolswatch/vFeed/wiki/vFeed-methods](vFeed Methods). It discusses the requirements in detail.
+For more information about the available methods, please refer to [https://github.com/toolswatch/vFeed/wiki/%5B3%5D-Methods-list](vFeed Methods).
 
 With the newest **API 0.6.0**, the code was completely reviewed and refactored. It introduces several changes. The  `api_calls.py` python script highlights how the main methods could be leveraged from your scripts. Otherwise, `vfeedcli.py -h` displays the help. 
 
-In order to ensure a complete compliance with services and tools that already rely on vFeed.db (The Correlated Community Vulnerability and Threat Database) to extract information, the database structure was not modified.
+In order to ensure a complete compliance with many services and tools that already rely on vFeed.db (The Correlated Community Vulnerability and Threat Database) to extract information, the database structure was not modified.
 
 ### vFeed was reported perfectly working on a wide plethora of platforms:
 ===
