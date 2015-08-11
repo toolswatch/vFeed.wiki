@@ -11,7 +11,7 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_capec : retrieve information related to standard CAPEC
 * get_category : retrieve information about security lists  such as CWE 2011 Top 25 or OWASP Top 2010 to name a few
 
-**Usage:
+**Usage:**
 <pre><code> python vfeedcli.py -m get_cve CVE-2008-4250 </code></pre>
 
 ### References
@@ -22,12 +22,17 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_bid : retrieve information related to SecurityFocus Identifier
 * get_iavm : retrieve information related to DISA/IAVM (Information Assurance Vulnerability Management) issued by DoD
 
-**Usage:
+**Usage:**
 <pre><code> python vfeedcli.py -m get_refs CVE-2008-4250 </code></pre>
 
 ### Risk:
 * get_severity : Calculate the risk related to a CVE in accordance with the CVSS scores.
 * get_cvss : retrieve the information related to scores (exploit, impact) and the different CVSS vectors 
+
+**Usage:**
+<pre><code> python vfeedcli.py -m get_severity CVE-2008-4250 </code></pre>
+
+<pre><code> python vfeedcli.py -m get_cvss CVE-2008-4250 </code></pre>
 
 ### Patchs:
 * get_ms : enumerate the patches issued by Microsoft
