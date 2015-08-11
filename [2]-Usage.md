@@ -542,7 +542,6 @@ The search class offers as well the ability to ferret out for OVAL ids. Here is 
 
 <pre><code>python vfeedcli.py -s oval:org.mitre.oval:def:17538</code></pre>
 
-The result is a JSON export 
 <pre><code>[+] Gathering information ... 
         [+] oval:org.mitre.oval:def:17538
                 |-> CVE-2008-2376
