@@ -214,7 +214,7 @@ Update().update()
 ### Listing all methods related with classes
 ===
 
-Since the version 0.6.0, I added functions in the `utils.py` to list the available classes alongside with the methods. It is then easy to enumerate the available methods using a new command line switch (--list). Here is the 
+Since the version 0.6.0, I added functions in the `utils.py` to list the available classes alongside their associated methods. Therefore, it is easy to enumerate the available methods using a new command line switch (--list).
 
 **CLI Usage:**
 <pre><code> python vfeedcli.py --list </code></pre>
