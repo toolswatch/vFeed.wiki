@@ -538,4 +538,51 @@ and
 ]
 </code></pre>
 
+The search class offers as well the ability to ferret out for OVAL ids. Here is an example:
 
+<pre><code>python vfeedcli.py -s oval:org.mitre.oval:def:17538</code></pre>
+
+The result is a JSON export 
+<pre><code>[+] Gathering information ... 
+        [+] oval:org.mitre.oval:def:17538
+                |-> CVE-2008-2376
+                |-> CVE-2008-3443
+                |-> CVE-2008-3655
+                |-> CVE-2008-3656
+                        [!] Metasploit exploit found.
+                |-> CVE-2008-3657
+                |-> CVE-2008-3790
+                |-> CVE-2008-1447
+                        [!] Metasploit exploit found.
+                        [!] Exploit-DB PoC found.
+                |-> CVE-2008-3905
+[+] Printing search statistics for oval:org.mitre.oval:def:17538
+         [-] Total Unique CVEs        [8] 
+         [-] Total Found OVAL         [1] 
+</code></pre>
+
+I intentionally included the exploits trigger to focus your attention on the exploitable CVEs. This search results shows how it is easy to link between OVAL, CVE and Metasploit (or Exploit-DB) information. 
+
+Let's leverage now the search method and look for vulnerabilities with default passwords.
+
+<pre><code>python vfeedcli.py -s "default password"</code></pre>
+
+The result will be such as:
+
+<pre><code>[+] Querying information for default password ...
+|-> CVE-2015-1842: The puppet manifests in the Red Hat openstack-puppet-modules package before 2014.2.13-2 uses a default password of CHANGEME for the pcsd daemon, which allows remote attackers to execute arbitrary shell commands via unspecified vectors.
+
+|-> CVE-2015-0924: Ceragon FiberAir IP-10 bridges have a default password for the root account, which makes it easier for remote attackers to obtain access via a (1) HTTP, (2) SSH, (3) TELNET, or (4) CLI session.
+
+|-> CVE-2015-0529: EMC PowerPath Virtual Appliance (aka vApp) before 2.0 has default passwords for the (1) emcupdate and (2) svcuser accounts, which makes it easier for remote attackers to obtain potentially sensitive information via a login session.
+
+|-> CVE-2014-9406: ARRIS Touchstone TG862G/CT Telephony Gateway with firmware 7.6.59S.CT and earlier has a default password of password for the admin account, which makes it easier for remote attackers to obtain access via a request to home_loggedout.php.
+....... SNIP
+|-> CVE-1999-1355: BMC Patrol component, when installed with Compaq Insight Management Agent 4.23 and earlier, or Management Agents for Servers 4.40 and earlier, creates a PFCUser account with a default password and potentially dangerous privileges.
+
+|-> CVE-1999-0954: WWWBoard has a default username and default password.
+
+|-> CVE-1999-0677: The WebRamp web administration utility has a default password.
+</code></pre>
+
+ 
