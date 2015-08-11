@@ -11,8 +11,15 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_capec : retrieve information related to standard CAPEC
 * get_category : retrieve information about security lists  such as CWE 2011 Top 25 or OWASP Top 2010 to name a few
 
-**Usage:**
+**CLI Usage:**
 <pre><code> python vfeedcli.py -m get_cve CVE-2008-4250 </code></pre>
+
+**API Usage:**
+<pre><code>from lib.core.methods import CveInfo
+cve = "CVE-2014-0160"
+info = CveInfo(cve).get_cve()
+print info
+</code></pre>
 
 ### References
 * get_refs : retrieve the list of references. References are those included with NVD XML.
@@ -24,6 +31,19 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 
 **Usage:**
 <pre><code> python vfeedcli.py -m get_refs CVE-2008-4250 </code></pre>
+
+**API Usage:**
+<pre><code>from lib.core.methods.ref import CveRef
+ref = "CVE-2014-0160"
+ref = CveRef(cve).get_refs()
+print ref
+</code></pre>
+
+<pre><code>from lib.core.methods.ref import CveRef
+iavm_refs = "CVE-2014-0160"
+iavm_refs = CveRef(cve).get_iavm()
+print iavm_refs
+</code></pre>
 
 ### Risk:
 * get_severity : Calculate the risk related to a CVE in accordance with the CVSS scores.
