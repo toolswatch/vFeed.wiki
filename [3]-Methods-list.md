@@ -186,6 +186,11 @@ Search(oval)
 </code></pre>
 
 <pre><code>from lib.core.search import Search
+cve = "CVE-2014-016"
+Search(cve)
+</code></pre>
+
+<pre><code>from lib.core.search import Search
 cwe = "CWE-89"
 Search(cwe)
 </code></pre>
