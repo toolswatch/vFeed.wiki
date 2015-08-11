@@ -320,7 +320,7 @@ optional arguments:
 
 ##### Calling get_cve() from command-line
 
-<pre><code> python vfeedcli.py --method get_cve CVE-2013-1347
+<pre><code> python vfeedcli.py -m get_cve CVE-2013-1347
 </code></pre>
 
 For this example, i called the method `get_cve` to verify **CVE-2013-1347** basic information.
@@ -358,25 +358,9 @@ The result values should be:
 ]
 </code></pre>
 
-<pre><code>[
-    {
-        "family": "Windows", 
-        "file": "smb_kb2847140.nasl", 
-        "id": "66329", 
-        "name": "MS KB2847140: Vulnerability in Internet Explorer 8 Could Allow Remote Code Execution (deprecated)"
-    }, 
-    {
-        "family": "Windows : Microsoft Bulletins", 
-        "file": "smb_nt_ms13-038.nasl", 
-        "id": "66413", 
-        "name": "MS13-038: Security Update for Internet Explorer (2847204)"
-    }
-]
-</code></pre>
-
 ##### Calling get_msf() from command-line
 
-<pre><code> python vfeedcli.py --method get_msf CVE-2013-1347
+<pre><code> python vfeedcli.py -m get_msf CVE-2013-1347
 </code></pre>
 
 <pre><code> [
@@ -390,9 +374,9 @@ The result values should be:
 
 ##### Search function
 
-The search class has been introduced with the version 0.5.0 and updated with 0.6.0. It uses basic search techniques but looks very promising especially when it comes to digging into CPEs information. In fact, this class will evolve into a more decent and sophisticated CPE api with support of more methods (as the CVE one)
+The search class has been introduced with the version 0.5.0 and updated with 0.6.0. It uses basic search techniques but looks very promising especially when it comes to digging into CPEs information. In fact, this class will evolve into a more decent API with support of more methods.
 
-For now, it could be useful to search for CPEs, CVE, CWE, OVAL and summary. One more thing, you need to be familiar with the CPE (Common Platform Enumeration) syntaxes. If you are not, it's never late to learn something new. Point your browser to CPE Mitre website (http://cpe.mitre.org/specification/#naming)._
+For now, it could be useful to search for CPEs, CVE, CWE, OVAL and free text. One more thing, you need to be familiar with the CPE (Common Platform Enumeration), CWE (Common Weakness Enumeration) and OVAL (Open Vulnerability Assessment Language) syntaxes. If you are not, it's never late to learn something new.
 
 <pre><code> python vfeedcli.py -s CVE-2013-1347
 </code></pre>
@@ -407,35 +391,47 @@ or
  `vfeedcli.py --export json_dump CVE-2013-1347`
 </code></pre>
 
-As shown above, the method returns CVE information. As a matter of fact, the `get_cve` may give the same level of information. As for myself, i would prefer to export the CVE into the vFeed XML or JSON format. 
+As shown above, the method returns CVE information. As a matter of fact, the `get_cve` may give the same level of information. As for myself, i would prefer to export the CVE into the vFeed JSON (or XML under review) format.
 
 Now let's see how we can leverage the search to get CPEs information. For this first example, i choose an Industrial Switch RuggedCom. The CPEs for Ruggedcom switches maybe look like `cpe:/o:ruggedcom` or `cpe:/o:siemens:ruggedcom_rugged_operating_system`. Let's say your are facing a RuggedCom switch during a pentesting. Here where the search class comes into play. Let's start with the first CPE.
 
 <pre><code> python vfeedcli.py --search cpe:/o:ruggedcom
 </code></pre>
 
-<pre><code>[+] Querying information for cpe:/o:ruggedcom ...
-         [-] Total Unique CVEs        [2] 
-         [-] Total Found CPEs         [6] 
-[+] Gathering information ... 
+<pre><code>[+] Gathering information ... 
         [+] cpe:/o:ruggedcom:ros:3.9
                 |-> CVE-2012-1803
+                        [!] Metasploit exploit found.
+                        [!] Exploit-DB PoC found.
         [+] cpe:/o:ruggedcom:ros:3.8
                 |-> CVE-2012-1803
+                        [!] Metasploit exploit found.
+                        [!] Exploit-DB PoC found.
         [+] cpe:/o:ruggedcom:ros:3.7
                 |-> CVE-2012-1803
+                        [!] Metasploit exploit found.
+                        [!] Exploit-DB PoC found.
         [+] cpe:/o:ruggedcom:ros:3.3
                 |-> CVE-2012-1803
+                        [!] Metasploit exploit found.
+                        [!] Exploit-DB PoC found.
         [+] cpe:/o:ruggedcom:ros:3.2
                 |-> CVE-2012-1803
+                        [!] Metasploit exploit found.
+                        [!] Exploit-DB PoC found.
                 |-> CVE-2012-2441
         [+] cpe:/o:ruggedcom:ros:3.10
                 |-> CVE-2012-1803
+                        [!] Metasploit exploit found.
+                        [!] Exploit-DB PoC found.
+[+] Printing search statistics for cpe:/o:ruggedcom
+         [-] Total Unique CVEs        [2] 
+         [-] Total Found CPEs         [6] 
 </code></pre>
 
-Bingo. Let's see what it says. First, the method does a quick stats and displays the total unique CVEs and CPEs. It will gather all cpe that looks like the input. In SQLite query language, it means i used the like statement. This could be seen as a limitation by some folks since the class supports only 1 keyword. This will be fixed in the coming releases. 
+Bingo. Let's see what it says. First, the method will gather all CPEs that looks like the input. In SQLite query language, it means i used the like statement. Then, it displays few stats (the total unique CVEs and CPEs)
 
-But still, the search enumerates the 6 found CPEs which are 
+But still, the search enumerates the 6 found CPEs which are: 
 * cpe:/o:ruggedcom:ros:3.9
 * cpe:/o:ruggedcom:ros:3.8
 * cpe:/o:ruggedcom:ros:3.7
@@ -449,14 +445,16 @@ and identifies 2 unique CVEs
 
 The best part here is we know there are some exploits we can levegare to break into the RuggedCom switch if it fits the version you found during your engagement. Again to gather more information, we will use the other methods that come with vFeed such as:
 
-<pre><code> python vfeedcli.py get_msf CVE-2012-1803 
+<pre><code> python vfeedcli.py -m get_msf CVE-2012-1803 
 </code></pre>
 
-<pre><code>msf_id: telnet_ruggedcom.rb
-msf_title: RuggedCom Telnet Password Generator
-msf_file: metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb
-
-[stats] 1 Metasploit Exploits/Plugins
+<pre><code>[
+    {
+        "file": "metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb", 
+        "id": "telnet_ruggedcom.rb", 
+        "title": "RuggedCom Telnet Password Generator"
+    }
+]
 </code></pre>
 
 Et voila, you know what exploit you can use `metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb`
@@ -465,77 +463,79 @@ Beautiful isnt it ?
 
 Now let's try one of the favorite social engineering attacks: Crafting a malicious PDF. During an engagement, your customer may allow you to use SE techniques to test for the awareness maturity level. And you found out by some means that they are using Adobe Reader 8.1.x (seems old but it happens trust me)
 
-<pre><code> python vfeedcli.py search CPE:/a:adobe:acrobat:8.1.2
+<pre><code> python vfeedcli.py --search CPE:/a:adobe:acrobat:8.1.2
 </code></pre>
 
-<pre><code>[+] Querying information for cpe:/a:adobe:acrobat:8.1.2 ...
-	 [-] Total Unique CVEs        [166] 
-	 [-] Total Found CPEs         [7] 
-[+] Gathering information ... 
-	[-] cpe:/a:adobe:acrobat:8.1.2:unknown:standard
-		[-] CVE-2008-4812 | CVSS Base :9.3
-			[->] Array index error in Adobe Reader and ....
-		[-] CVE-2008-4813 | CVSS Base :9.3
-			[->] Adobe Reader and Acrobat 8.1.2 and earlier, ....
-		[-] CVE-2008-4814 | CVSS Base :9.3
-			[->] Unspecified vulnerability in a JavaScript method in ....
-		[-] CVE-2008-4815 | CVSS Base :7.5
-			[->] Untrusted search path vulnerability in Adobe Reader ....
-		[-] CVE-2008-4816 | CVSS Base :4.3
-			[->] Unspecified vulnerability in the Download Manager in ....
-		[-] CVE-2008-4817 | CVSS Base :9.3
-			[->] The Download Manager in Adobe Acrobat Professional ....
+<pre><code> [+] Gathering information ... 
+        [+] cpe:/a:adobe:acrobat:8.1.2:unknown:standard
+                |-> CVE-2008-4812
+                |-> CVE-2008-4813
+                |-> CVE-2008-4814
+                |-> CVE-2008-4815
+                |-> CVE-2008-4816
+                |-> CVE-2008-4817
+        [+] cpe:/a:adobe:acrobat:8.1.2:unknown:professional
+                |-> CVE-2008-4812
+                |-> CVE-2008-4813
+                |-> CVE-2008-4814
+                |-> CVE-2008-4815
+                |-> CVE-2008-4816
+                |-> CVE-2008-4817
+        [+] cpe:/a:adobe:acrobat:8.1.2:unknown:3d
 .... SNIP
-[-] cpe:/a:adobe:acrobat:8.1.2
-		[-] CVE-2008-2992 | CVSS Base :9.3
-			[->] Stack-based buffer overflow in Adobe Acrobat and ....
-			[!] 1 Metasploit Exploit(s) Found
-			[!] 1 Exploit DB sploits Found
-		[-] CVE-2009-0193 | CVSS Base :9.3
-			[->] Heap-based buffer overflow in Adobe Acrobat Reader ....
-		[-] CVE-2009-0198 | CVSS Base :9.3
-			[->] Heap-based buffer overflow in the JBIG2 filter ....
-		[-] CVE-2009-0509 | CVSS Base :9.3
-			[->] Heap-based buffer overflow in the JBIG2 filter ....
-		[-] CVE-2009-0510 | CVSS Base :9.3
-			[->] Heap-based buffer overflow in the JBIG2 filter ....
-		[-] CVE-2009-0511 | CVSS Base :9.3
-			[->] Heap-based buffer overflow in the JBIG2 filter ....
-		[-] CVE-2009-0512 | CVSS Base :9.3
-			[->] Heap-based buffer overflow in the JBIG2 filter ....
-		[-] CVE-2009-0658 | CVSS Base :9.3
-			[->] Buffer overflow in Adobe Reader 9.0 and ....
-		[-] CVE-2009-0888 | CVSS Base :9.3
-			[->] Heap-based buffer overflow in the JBIG2 filter ....
-		[-] CVE-2009-0889 | CVSS Base :9.3
-			[->] Heap-based buffer overflow in the JBIG2 filter ....
-		[-] CVE-2009-0927 | CVSS Base :9.3
-			[->] Stack-based buffer overflow in Adobe Reader and ....
-			[!] 1 Metasploit Exploit(s) Found
-			[!] 1 Exploit DB sploits Found
-		[-] CVE-2009-0928 | CVSS Base :10.0		
-                SNIP ....
+        [+] cpe:/a:adobe:acrobat:8.1.2
+                |-> CVE-2008-2992
+                        [!] Metasploit exploit found.
+                        [!] Exploit-DB PoC found.
+                |-> CVE-2009-0193
+                |-> CVE-2009-0198
+                |-> CVE-2009-0927
+                        [!] Metasploit exploit found.
+                        [!] Exploit-DB PoC found.
+.... SNIP
+[+] Printing search statistics for cpe:/a:adobe:acrobat:8.1.2
+         [-] Total Unique CVEs        [166] 
+         [-] Total Found CPEs         [7] 
 </code></pre>
 
 Let's target the `cpe:/a:adobe:acrobat:8.1.2`. The CVE-2008-2992 and CVE-2009-0927 look just fine since both have metasploit exploits. Leveraging the vFeed methods `get_cve` and `get_msf`, you'll learn that they are suitable to craft a malicious pdf.
  
-<pre><code> python vfeecli get_cve CVE-2008-2992
+<pre><code> python vfeedcli.py -m get_cve CVE-2008-2992</code></pre>
 
-description: Stack-based buffer overflow in Adobe Acrobat and Reader 8.1.2 and earlier allows remote attackers to execute arbitrary code via a PDF file that calls the util.printf JavaScript function with a crafted format string argument, a related issue to CVE-2008-1104.
-published: 2008-11-04T13:29:47.667-05:00
-modified: 2013-08-27T02:03:01.633-04:00
+<pre><code>[
+    {
+        "url": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-2992", 
+        "summary": "Stack-based buffer overflow in Adobe Acrobat and Reader 8.1.2 and earlier allows remote attackers to execute arbitrary code via a PDF file that calls the util.printf JavaScript function with a crafted format string argument, a related issue to CVE-2008-1104.", 
+        "id": "CVE-2008-2992", 
+        "modified": "2013-08-27T02:03:01.633-04:00", 
+        "published": "2008-11-04T13:29:47.667-05:00"
+    }
+]
+</code></pre>
 
-python vfeedcli.py get_msf CVE-2008-2992
- ------- 
-id:adobe_utilprintf.rb
-title:Adobe util.printf() Buffer Overflow
-file:metasploit-framework/modules/exploits/windows/fileformat/adobe_utilprintf.rb
+and
+
+<pre><code>python vfeedcli.py -m get_msf CVE-2008-2992</code></pre>
+
+<pre><code>[
+    {
+        "file": "metasploit-framework/modules/exploits/windows/fileformat/adobe_utilprintf.rb", 
+        "id": "adobe_utilprintf.rb", 
+        "title": "Adobe util.printf() Buffer Overflow"
+    }
+]
+</code></pre>
+
  
-python vfeedcli.py get_msf CVE-2009-0927
- ------- 
-id:adobe_geticon.rb
-title:Adobe Collab.getIcon() Buffer Overflow
-file:metasploit-framework/modules/exploits/windows/fileformat/adobe_geticon.rb
+<pre><code>python vfeedcli.py -m get_msf CVE-2009-0927</code></pre>
+
+<pre><code>[
+    {
+        "file": "metasploit-framework/modules/exploits/windows/fileformat/adobe_geticon.rb", 
+        "id": "adobe_geticon.rb", 
+        "title": "Adobe Collab.getIcon() Buffer Overflow"
+    }
+]
 </code></pre>
 
 
