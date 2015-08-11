@@ -63,55 +63,59 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 ### Update:
 * update: Update the vFeed.db cross linked vulnerability database 
 
-### Main Syntax for invoking the methods
+### Listing all methods related with classes
 ===
 
-Here is the main syntax and steps for invoking vfeed within your scripts.
+Since the version 0.6.0, I added functions in the `utils.py` to list the available classes alongside with the methods. It is then easy to enumerate the available methods using a new command line switch (--list). Here is the usage:
 
-(1) from vfeed import vFeed
+<pre><code>python vfeedcli.py --list </code></pre>
 
-(2)  vfeed = vFeed(myCVE)
-
-(3) getFunc = vfeed.get_function()
-
-1. importing the class vFeed with all methods
-1. create an instance of the vFeed. The instance accepts the CVE-id as parameter. And it's mandatory
-1. call the method you need where function() is cve(), cpe(), cwe() etc  …
-
-**get_cve() :** used to get the basic CVE information such as description, published and modified date. It accepts 3 keys : summary, published and modified. 
-
-It should be invoked as following cve_info = vfeed.get_cve(). Enumerating the basic CVE attributes is done as following :
-
-* print ' CVE summary: ', cve_info['summary']
-* print ' CVE Published date: ', cve_info['published']
-* print ' CVE Modified date: ', cve_info['modified']
-
-or store the values you need for further use
-
-my_cve_modified =  cve_info['modified']
-
-**get_cpe() :** used to get the basic CVE information such as description, published and modified date. It accepts 3 keys : summary, published and modified. 
-
-**get_cvss() :** returns the CVSS v2.0 scores with vectors such AV, AC etc. In order to call it correctly, you should use the appropriate keys.
-
-cvss_score = vfeed.get_cvss()
-
-* print '[cvss_base]:', cvss_score['base']
-* print '[cvss_impact]:', cvss_score['impact']
-* print '[cvss_exploit]:', cvss_score['exploit']
-* print '[AV (access vector)]:', cvss_score['access_vector']
-* print '[AC (access complexity)]:', cvss_score['access_complexity']
-* print '[Au (authentication)]:', cvss_score['authentication']    
-* print '[C (confidentiality impact)]:', cvss_score['confidentiality_impact']     
-* print '[I (integrity impact)]:', cvss_score['integrity_impact']     
-* print '[A (availability impact)]:', cvss_score['availability_impact']
-
-**get_refs() :** returns the references sources and links. 2 keys accepted "id" and "link". There is a small trick you need to care of. References could be many so you need to loop into the length of the returned dictionary. This is done as following. 
-
-cve_refs = vfeed.get_refs()
-<pre><code>for i in range(0, len(cve_refs)):
-      print 'The reference source :', cve_refs[i]['id']
-      print ' The reference Link', cve_refs[i]['link']
+<pre><code>Methods related to Class: CveExploit
+        |--> get_d2
+        |--> get_edb
+        |--> get_milw0rm
+        |--> get_msf
+        |--> get_saint
+Methods related to Class: CveInfo
+        |--> get_capec
+        |--> get_category
+        |--> get_cpe
+        |--> get_cve
+        |--> get_cwe
+Methods related to Class: CvePatches
+        |--> get_aixapar
+        |--> get_cisco
+        |--> get_debian
+        |--> get_fedora
+        |--> get_gentoo
+        |--> get_hp
+        |--> get_kb
+        |--> get_mandriva
+        |--> get_ms
+        |--> get_redhat
+        |--> get_suse
+        |--> get_ubuntu
+        |--> get_vmware
+Methods related to Class: CveRef
+        |--> get_bid
+        |--> get_certvn
+        |--> get_iavm
+        |--> get_osvdb
+        |--> get_refs
+        |--> get_scip
+Methods related to Class: CveRisk
+        |--> get_cvss
+        |--> get_severity
+        |--> top_alert
+Methods related to Class: CveRules
+        |--> get_snort
+        |--> get_suricata
+Methods related to Class: CveScanners
+        |--> get_nessus
+        |--> get_nmap
+        |--> get_openvas
+        |--> get_oval
+Methods related to Class: ExportJson
+        |--> json_dump
 </code></pre>
 
-For invoking the other methods, just check the main vfeed command-line interface [`vfeeclid.py`](https://github.com/toolswatch/vFeed/blob/master/vfeedcli.py). The code is self-explanatory.
