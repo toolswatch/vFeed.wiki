@@ -201,7 +201,7 @@ Search(cpe)
 </code></pre>
 
 ### Update:
-* update: Update the vFeed.db cross linked vulnerability database 
+* update: Update the mandatory vFeed.db The Correlated Community Vulnerability and Threat Database 
 
 **CLI Usage:**
 <pre><code> python vfeedcli.py -u </code></pre>
