@@ -341,7 +341,7 @@ The result values should be:
 <pre><code>python vfeedcli.py --method get_nessus CVE-2013-1347
 </code></pre>
 
-<pre><code[
+<pre><code>[
     {
         "family": "Windows", 
         "file": "smb_kb2847140.nasl", 
