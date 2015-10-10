@@ -60,7 +60,7 @@ The `api_calls.py` demonstrates the ability to call a method, which will be quer
 ##### Creating the instance
 
 Before digging into importing the classes, the newest **API v0.6.0** comes with few changes. In fact, the oldest `api.py` has been splitted into 7 classes for the sake of simplicity and code readibility. The new introduced classes are:
-* `lib.core.methods.info.py`: Used to render information about CVE alongside other open standards (CWE, CPE, CAPEC).
+* `lib.core.methods.info.py`: Used to render information about CVE alongside other open standards (CWE, CPE, CAPEC) and Categories such as CERT C++, CWE/SANS Top 25, OWASP Top lists etc.
 * `lib.core.methods.ref.py`: Can be leveraged to get information about references and cross-linked sources (IAVM, SCIP..)
 * `lib.core.methods.risk.py`: Used to display the CVSS v2 and severity. 
 * `lib.core.methods.patches.py`: Mostly used to enumerate hotfixes from 3rd party vendors such as Microsoft, Redhat, Suse etc
