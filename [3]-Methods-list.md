@@ -1,6 +1,6 @@
-> Documentation version 0.6
+> Documentation version 0.6.5
 
-> Applied to version 0.6.0 and above (until otherwise noted)
+> Applied to version 0.6.5 and above (until otherwise noted)
 
 vFeed methods are invoked either by using the `vfeedcli.py` command line script or directly from your scripts or programs. From a simplicity perspective, the methods are categorized as following:
 
@@ -211,6 +211,17 @@ Search(cpe)
 Update().update()
 </code></pre>
 
+### Migrate:
+* migrate: Migrating the vFeed Database from SQLite to MongoDB. The Mongo Database installation and set up is not part of this documentation. Please refer to the official [guide](https://docs.mongodb.org/manual/installation/).
+Before starting ensure, your MongoDB is up and running. 
+
+**CLI Usage:**
+<pre><code> python vfeedcli.py --migrate </code></pre>
+
+**API Usage:**
+<pre><code>from lib.migration.mongo import Migrate
+Migrate()
+</code></pre>
 ### Listing all methods related with classes
 ===
 
