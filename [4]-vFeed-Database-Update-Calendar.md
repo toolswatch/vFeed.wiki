@@ -1,4 +1,4 @@
-**Here are the estimated 2016 dates for the vFeed Community Threat & Vulnerability Database**
+**Here are the estimated 2016 dates for the vFeed.db Community Threat & Vulnerability Database updates**
 
 * February: 11 and 26
 * March: 12 and 27
