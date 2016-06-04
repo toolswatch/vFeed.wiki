@@ -16,7 +16,7 @@ With the newest **API 0.6.0**, the code was completely reviewed and refactored. 
 In order to ensure a complete compliance with many services and tools that already rely on vFeed.db (The Correlated Community Vulnerability and Threat Database) to extract information, the database structure was not modified.
 
 ### vFeed was reported perfectly working on a wide plethora of platforms:
-===
+
 * Unix-based systems with python 2.7.x
 * MAC OS X all versions
 * Microsoft all versions with portable python 2.7.x
