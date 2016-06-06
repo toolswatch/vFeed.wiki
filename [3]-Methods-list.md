@@ -155,9 +155,6 @@ edb = CveExploit(cve).get_edb()
 print edb
 </code></pre>
 
-### XML Export:
-* xml_json : export to vFeed XML format.
-
 ### JSON Export:
 * json_dump : export to vFeed JSON format.
 
