@@ -336,6 +336,92 @@ The result values should be:
 ]
 </code></pre>
 
+##### Calling get_capec() from command-line
+The `get_capec` method has been enriched since with the version 0.6.8. In fact, vFeed fully supports and maps with the CAPEC standard requirements. Whenever the data is available, the method returns very nice set of information including methods of attacks and mitigations. Needless to say that vFeed will be expanded to implement the relevant content from CAPEC schema.
+
+Now let's dig into the CAPEC information for the beloved CVE-2008-4250 (AKA MS08-067) from the old days.
+
+<pre><code>python vfeedcli.py --method get_capec CVE-2008-4250
+</code></pre>
+Rock it baby ...
+<pre><code>
+[
+    {
+        "attack_method": [
+            [
+                "Injection"
+            ], 
+            [
+                "API Abuse"
+            ], 
+            [
+                "Modification of Resources"
+            ]
+        ], 
+        "id": "CAPEC-35", 
+        "mitigations": [
+            [
+                "Design: Enforce principle of least privilege"
+            ], 
+            [
+                "Design: Run server interfaces with a non-root account and/or utilize chroot jails or other configuration techniques to constrain privileges even if attacker gains some limited access to commands."
+            ], 
+            [
+                "Implementation: Perform testing such as pen-testing and vulnerability scanning to identify directories, programs, and interfaces that grant direct access to executables."
+            ], 
+            [
+                "Implementation: Implement host integrity monitoring to detect any unwanted altering of configuration files."
+            ], 
+            [
+                "Implementation: Ensure that files that are not required to execute, such as configuration files, are not over-privileged, i.e. not allowed to execute."
+            ]
+        ], 
+        "title": "Leverage Executable Code in Non-Executable Files", 
+        "url": "https://capec.mitre.org/data/definitions/CAPEC-35.html"
+    }, 
+    {
+        "attack_method": [
+            [
+                "Injection"
+            ]
+        ], 
+        "id": "CAPEC-77", 
+        "mitigations": [
+            [
+                "Do not allow override of global variables and do Not Trust Global Variables."
+            ], 
+            [
+                "If the register_globals option is enabled, PHP will create global variables for each GET, POST, and cookie variable included in the HTTP request. This means that a malicious user may be able to set variables unexpectedly. For instance make sure that the server setting for PHP does not expose global variables."
+            ], 
+            [
+                "A software system should be reluctant to trust variables that have been initialized outside of its trust boundary. Ensure adequate checking is performed when relying on input from outside a trust boundary."
+            ], 
+            [
+                "Separate the presentation layer and the business logic layer. Variables at the business logic layer should not be exposed at the presentation layer. This is to prevent computation of business logic from user controlled input data."
+            ], 
+            [
+                "Use encapsulation when declaring your variables. This is to lower the exposure of your variables."
+            ], 
+            [
+                "Assume all input is malicious. Create a white list that defines all valid input to the software system based on the requirements specifications. Input that does not match against the white list should be rejected by the program."
+            ]
+        ], 
+        "title": "Manipulating User-Controlled Variables", 
+        "url": "https://capec.mitre.org/data/definitions/CAPEC-77.html"
+    }
+]
+</code></pre>
+
+The `get_capec` method returns 5 keys : id, title, url, attack_method, mitigations.
+
+According to JSON result, we learn that there are 2 CAPEC IDs associated with CVE-2008-4250:
+* CAPEC-35
+* CAPEC-77
+The attack methods used are mainly injection, API abuse and Modification of Resources.
+The JSON highlights as well recommended solutions to be implemented to deal with this kind of attack patterns.
+
+You can leverage the `json_dump` export and get the full picture of CVE-2008-4250.
+
 ##### Calling get_nessus() from command-line
 
 <pre><code>python vfeedcli.py --method get_nessus CVE-2013-1347
