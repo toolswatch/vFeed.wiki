@@ -1,6 +1,6 @@
-> Documentation version 0.6.0
+> Documentation version 0.6.8
 
-> Applied to API 0.6.0 and above (until otherwise noted)
+> Applied to API 0.6.8 and above (until otherwise noted)
 
 vFeed Framework consists of a python API library to either use as a module, called from your software or directly from command line. In addition to the library, a SQLite database that stores different mapping tables is also provided.
 
