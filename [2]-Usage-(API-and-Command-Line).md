@@ -41,7 +41,6 @@ Installing vFeed could be achieved using the following git command:
 By downloading a zipped version of the master repository from this location >> [https://github.com/toolswatch/vFeed/archive/master.zip](https://github.com/toolswatch/vFeed/archive/master.zip)
 
 ### Prerequisites
-
 As explained above, vFeed consists of a python library and a SQLite database (vFeed.db) that stores the multiple mapping tables with the associated metadata. Therefore, the database is a mandatory masterpiece of the vFeed framework.
 
 First time, and after retrieving the vFeed API code source, invoking the methods by any means (see below) will raise the following error:
@@ -54,13 +53,11 @@ You have 2 ways to get a fresh copy of the vfeed.db:
 * **Manual**: Pointing your browser to the primary database location >> [http://www.toolswatch.org/vfeed/vfeed.db.tgz] (http://www.toolswatch.org/vfeed/vfeed.db.tgz). Then extract it into the root directory of your vFeed API.
 
 ### Invoking as API
-===
 The `api_calls.py` demonstrates the ability to call a method, which will be querying the data from your own programs/scripts by importing the appropriate library. Let’s see how it operates through some examples.
 
 ##### Creating the instance
-
 Before digging into importing the classes, the newest **API v0.6.0** comes with few changes. In fact, the oldest `api.py` has been splitted into 7 classes for the sake of simplicity and code readibility. The new introduced classes are:
-* `lib.core.methods.info.py`: Used to render information about CVE alongside other open standards (CWE, CPE, CAPEC) and Categories such as CERT C++, CWE/SANS Top 25, OWASP Top lists etc.
+* `lib.core.methods.info.py`: Used to render information about CVE alongside other open standards (CWE, CPE, WASC, CAPEC) and Categories such as CERT C++, CWE/SANS Top 25, OWASP Top lists etc.
 * `lib.core.methods.ref.py`: Can be leveraged to get information about references and cross-linked sources (IAVM, SCIP..)
 * `lib.core.methods.risk.py`: Used to display the CVSS v2 and severity. 
 * `lib.core.methods.patches.py`: Mostly used to enumerate hotfixes from 3rd party vendors such as Microsoft, Redhat, Suse etc
@@ -85,6 +82,7 @@ Methods related to Class:  CveInfo
         |--> get_cpe
         |--> get_cve
         |--> get_cwe
+	|--> get_wasc
 Methods related to Class:  CvePatches
         |--> get_aixapar
         |--> get_cisco
@@ -151,12 +149,13 @@ In case the CVE is not available yet, you will get this nice warning message:
 [+] Your database is maybe not up-to-date. run `vfeedcli.py --update`
 </code></pre>
 
-The `lib.core.methods.info.py` class comes with 5 methods that could be leveraged to dig into CVE information.
+The `lib.core.methods.info.py` class comes with 6 methods that could be leveraged to dig into CVE information.
 * get_capec
 * get_category
 * get_cpe
 * get_cve
 * get_cwe
+* get_wasc
 
 ##### Calling get_cpe()
 Similarly we can use the following code to list all the platforms (targets or CPEs) vulnerable to CVE-2014-0160 :
@@ -222,25 +221,26 @@ print cvss
 
 <pre><code>[
     {
-        "access complexity": "low", 
-        "access vector": "network", 
-        "authentication": "none", 
-        "availability impact": "none", 
-        "base": "5.0", 
-        "confidentiality impact": "partial", 
-        "exploit": "10.0", 
-        "impact": "2.9", 
-        "integrity impact": "none"
+        "Access Complexity": "low", 
+        "Access Vector": "network", 
+        "Authentication": "none", 
+        "Availability Impact": "none", 
+        "Base": "5.0", 
+        "Confidentiality Impact": "partial", 
+        "Exploit": "10.0", 
+        "Impact": "2.9", 
+        "Integrity Impact": "none", 
+        "Vector": "AV:N/AC:L/Au:N/C:P/I:N/A:N"
     }
 ]
 </code></pre>
 
-This method returns a JSON content with 9 keys : base, impact, exploit and vectors (access vector, access complexity, authentication, confidentiality impact, integrity impact and availability impact).
+This method returns a JSON content with 10 keys : base, impact, exploit, metrics (access vector, access complexity, authentication, confidentiality, integrity and availability impact) and vector.
 
-The CveRisk comes as well with another method get_severity which adds more information to the CVSS. Here is an example:
+The CveRisk comes as well with another method `get_severity.py` which adds more information to the CVSS. Here is an example:
 
 <pre><code>from lib.core.methods import CveRisk
-cve = " CVE-2008-4250"
+cve = "CVE-2008-4250"
 severity = CveRisk(cve).get_severity()
 print severity
 </code></pre>
@@ -250,18 +250,19 @@ The JSON output is:
     {
         "CVSS v2": [
             {
-                "impact": "10.0", 
-                "access complexity": "low", 
-                "confidentiality impact": "complete", 
-                "exploit": "10.0", 
-                "authentication": "none", 
-                "access vector": "network", 
-                "base": "10.0", 
-                "integrity impact": "complete", 
-                "availability impact": "complete"
+                "Impact": "10.0", 
+                "Access Complexity": "low", 
+                "Confidentiality Impact": "complete", 
+                "Authentication": "none", 
+                "Exploit": "10.0", 
+                "Access Vector": "network", 
+                "Base": "10.0", 
+                "Integrity Impact": "complete", 
+                "Availability Impact": "complete", 
+                "Vector": "AV:N/AC:L/Au:N/C:C/I:C/A:C"
             }
         ], 
-        "severity": "High", 
+        "Severity": "High", 
         "Top alert": [
             {
                 "id": "CWE-691", 
@@ -270,12 +271,12 @@ The JSON output is:
         ], 
         "Top vulnerable": true
     }
-]</code></pre>
+]
+</code></pre>
 
-Top vulnerable means CVSS base, impact and exploit are set to 10.0.
+When key _Top vulnerable _is **true**, it means CVSS base, impact and exploit are set to maximum score (value of 10.0).
 
 ##### Exporting JSON
-
 First, you have to create a new instance with the appropriate class.
 
 The following code shows how to create a ExportJson() class instance.
@@ -287,7 +288,6 @@ print export
 </code></pre>
 
 The JSON content will look like the [following](http://www.toolswatch.org/vfeed/CVE_2014_0160.json)
-
 
 ##### Exporting XML 
 
