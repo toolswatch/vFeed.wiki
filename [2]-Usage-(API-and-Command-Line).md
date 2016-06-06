@@ -337,9 +337,9 @@ The result values should be:
 </code></pre>
 
 ##### Calling get_capec() from command-line
-The `get_capec` method has been enriched since with the version 0.6.8. In fact, vFeed fully supports and maps with the CAPEC standard requirements. Whenever the data is available, the method returns very nice set of information including methods of attacks and mitigations. Needless to say that vFeed will be expanded to implement the relevant content from CAPEC schema.
+The `get_capec` method has been enriched since the version 0.6.8. In fact, vFeed fully supports and maps with the CAPEC standard requirements. Whenever the data is available, the method returns very nice set of information including methods of attacks and mitigations. Needless to say that vFeed will be expanded to implement the relevant content from CAPEC schema.
 
-Now let's dig into the CAPEC information for the beloved CVE-2008-4250 (AKA MS08-067) from the old days.
+Now let's dig into the CAPEC information regarding our beloved CVE-2008-4250 (AKA MS08-067) from the old days.
 
 <pre><code>python vfeedcli.py --method get_capec CVE-2008-4250
 </code></pre>
@@ -417,10 +417,28 @@ The `get_capec` method returns 5 keys : id, title, url, attack_method, mitigatio
 According to JSON result, we learn that there are 2 CAPEC IDs associated with CVE-2008-4250:
 * CAPEC-35
 * CAPEC-77
+
 The attack methods used are mainly injection, API abuse and Modification of Resources.
 The JSON highlights as well recommended solutions to be implemented to deal with this kind of attack patterns.
 
 You can leverage the `json_dump` export and get the full picture of CVE-2008-4250.
+
+##### Calling get_wasc() from command-line
+
+Support to WASC v2.0 Threat Classification has been introduced with API release 0.6.8 and reflected through a new method `get_wasc`. Whenever the information is available, the method will return ID, title and URL. 
+Let's leverage this method to see what it says for CVE-2014-0160
+
+<pre><code>python vfeedcli.py --method get_wasc CVE-2014-0160
+</code></pre>
+[
+    {
+        "id": "WASC-7", 
+        "title": "Buffer Overflow", 
+        "url": "http://projects.webappsec.org/Buffer-Overflow"
+    }
+]
+<pre><code
+</code></pre>
 
 ##### Calling get_nessus() from command-line
 
