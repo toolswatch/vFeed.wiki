@@ -1,6 +1,6 @@
-> Documentation version 0.6.5
+> Documentation version 0.6.8
 
-> Applied to version 0.6.5 and above (until otherwise noted)
+> Applied to version 0.6.8 and above (until otherwise noted)
 
 vFeed methods are invoked either by using the `vfeedcli.py` command line script or directly from your scripts or programs. From a simplicity perspective, the methods are categorized as following:
 
@@ -10,6 +10,7 @@ vFeed methods are invoked either by using the `vfeedcli.py` command line script 
 * get_cwe : retrieve information related to standard CWE  (Common Weakness Enumeration)
 * get_capec : retrieve information related to standard CAPEC
 * get_category : retrieve information about security lists  such as CWE 2011 Top 25 or OWASP Top 2010 to name a few
+* get_wasc : retrieve information about WASC v2.0 Threat Classification
 
 **CLI Usage:**
 <pre><code> python vfeedcli.py -m get_cve CVE-2008-4250 </code></pre>
@@ -29,6 +30,11 @@ capec = CveInfo(cve).get_capec()
 print capec
 </code></pre>
 
+<pre><code>from lib.core.methods import CveInfo
+cve = "CVE-2014-0160"
+wasc = CveInfo(cve).get_wasc()
+print wasc
+</code></pre>
 ### References
 * get_refs : retrieve the list of references. References are those included with NVD XML.
 * get_scip : retrieve the information related to the SCIP database (owned by scip.ch)
