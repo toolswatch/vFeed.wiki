@@ -82,7 +82,7 @@ Methods related to Class:  CveInfo
         |--> get_cpe
         |--> get_cve
         |--> get_cwe
-	|--> get_wasc
+        |--> get_wasc
 Methods related to Class:  CvePatches
         |--> get_aixapar
         |--> get_cisco
@@ -430,14 +430,15 @@ Let's leverage this method to see what it says for CVE-2014-0160
 
 <pre><code>python vfeedcli.py --method get_wasc CVE-2014-0160
 </code></pre>
-[
+
+JSON output:
+<pre><code>[
     {
         "id": "WASC-7", 
         "title": "Buffer Overflow", 
         "url": "http://projects.webappsec.org/Buffer-Overflow"
     }
 ]
-<pre><code
 </code></pre>
 
 ##### Calling get_nessus() from command-line
