@@ -1,6 +1,6 @@
 > Documentation version 0.6.0
 
-> Applied to version beta 0.6.0  and above (until otherwise noted)
+> Applied to API 0.6.0 and above (until otherwise noted)
 
 vFeed Framework consists of a python API library to either use as a module, called from your software or directly from command line. In addition to the library, a SQLite database that stores different mapping tables is also provided.
 
@@ -11,7 +11,7 @@ Bear in mind that it is always possible to develop your own API in another langu
 
 For more information about the available methods, please refer to [https://github.com/toolswatch/vFeed/wiki/%5B3%5D-Methods-list](vFeed Methods).
 
-With the newest **API 0.6.0**, the code was completely reviewed and refactored. It introduces several changes. The  `api_calls.py` python script highlights how the main methods could be leveraged from your scripts. Otherwise, `vfeedcli.py -h` displays the help. 
+With the newest **API 0.6.0**, the code was completely redesigned. It introduces several changes. The `api_calls.py` script highlights how the main methods could be leveraged from your scripts. Otherwise, `vfeedcli.py -h` displays the help. 
 
 In order to ensure a complete compliance with many services and tools that already rely on vFeed.db (The Correlated Community Vulnerability and Threat Database) to extract information, the database structure was not modified.
 
@@ -50,7 +50,7 @@ First time, and after retrieving the vFeed API code source, invoking the methods
 </code></pre>
 
 You have 2 ways to get a fresh copy of the vfeed.db:
-* **Automated**: Using the method`python vfeedcli.py -u or python vfeedcli.py --update`. It will connect to the primary repository and download a compressed file (tar.gz). Do not interrupt the process. The database should be available unless an exception is raised. If so, consider opening a ticket and describe as detailed as possible the issue. (The support of proxy will be implemented shortly)  
+* **Automated**: Using the method`python vfeedcli.py -u or python vfeedcli.py --update`. It will connect to the primary repository and download a compressed file (tar.gz). Do not interrupt the process. The database should be available, _after accepting the license_, unless an exception is raised. If so, consider opening a ticket and describe as detailed as possible the issue. (The support of proxy will be implemented shortly)  
 * **Manual**: Pointing your browser to the primary database location >> [http://www.toolswatch.org/vfeed/vfeed.db.tgz] (http://www.toolswatch.org/vfeed/vfeed.db.tgz). Then extract it into the root directory of your vFeed API.
 
 ### Invoking as API
