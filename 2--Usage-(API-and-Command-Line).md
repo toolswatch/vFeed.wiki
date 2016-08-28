@@ -41,11 +41,11 @@ Installing vFeed could be achieved using the following git command:
 By downloading a zipped version of the master repository from this location >> [https://github.com/toolswatch/vFeed/archive/master.zip](https://github.com/toolswatch/vFeed/archive/master.zip)
 
 ### vFeed DB Vulnerability and Threat Intelligence Deployment
-vFeed DB is SQLite database that stores the multiple mapping tables with the associated metadata. The database is a mandatory masterpiece of the vFeed framework.
+vFeed DB is an SQLite database that stores the multiple mapping tables with the associated metadata. The database is a mandatory masterpiece of the vFeed framework.
 
-Since August 2016, vFeed IO [http://www.vfeed.io] (http://www.vfeed.io) The New established Provider for Vulnerability and Threat Intelligence is distributing the database resource. 
+Since August 2016, [vFeed IO] (http://www.vfeed.io) The New established Provider for Vulnerability and Threat Intelligence is distributing the database resource. 
 
-You may need to register [http://www.vfeed.io/pricing/] (http://www.vfeed.io/pricing/) with The appropriate Plan in order to download the database. 
+You may need to [register] (http://www.vfeed.io/pricing/) with the appropriate Plan in order to download the database. 
 
 ### Invoking as API
 The `api_calls.py` demonstrates the ability to call a method, which will be querying the data from your own programs/scripts by importing the appropriate library. Let’s see how it operates through some examples.
