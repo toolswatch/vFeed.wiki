@@ -1,1 +1,1 @@
-Powered by ![](http://www.toolswatch.org/wp-content/uploads/2013/07/logo1.jpg)
+Powered by ![](http://www.vfeed.io/wp-content/uploads/2016/06/vfeed.io_-1.png)
