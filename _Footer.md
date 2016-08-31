@@ -1,1 +1,1 @@
-Powered by ![](http://www.vfeed.io/wp-content/uploads/2016/06/vfeed.io_-1.png)
+Powered by ![](http://www.vfeed.io/wp-content/uploads/2016/08/logo_new-e1472658851686.png)
