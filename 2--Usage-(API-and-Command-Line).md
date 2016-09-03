@@ -28,7 +28,7 @@ In order to ensure a complete compliance with many services and tools that alrea
 * [The ArchAssault penetration testing distribution] (https://archassault.org/packages/archassault/any/vfeed-git/)
 * [PwnPad official ](http://pwnieexpress.com/products/pwnpad) and [Pwnpad Community] (http://www.toolswatch.org/2013/05/installing-my-own-pwnpad-community-for-fun-and-for-less-than-300/)
 
-> Nota: if you have succeeded to make vFeed running without trouble in other OSes than listed above, please let me know at `hacker at toolswatch dot org`.
+> Nota: if you have succeeded to make vFeed running without trouble in other OSes than listed above, please let me know at ![](http://www.vfeed.io/wp-content/uploads/2016/09/support@vfeed.io_.png).
 
 ### API Installation
 
