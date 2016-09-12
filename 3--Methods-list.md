@@ -1,6 +1,6 @@
-> Documentation version 0.6.8
+> Documentation version 0.6.9
 
-> Applied to version 0.6.8 and above (until otherwise noted)
+> Applied to version 0.6.9 and above (until otherwise noted)
 
 vFeed methods are invoked either by using the `vfeedcli.py` command line script or directly from your scripts or programs. From a simplicity perspective, the methods are categorized as following:
 
@@ -204,7 +204,9 @@ Search(cpe)
 </code></pre>
 
 ### Update:
-* update: Update the mandatory vFeed.db The Correlated Community Vulnerability and Threat Database 
+* update: This method is deprecated. Since August 2016, [vFeed IO] (http://vfeed.io) The new established provider for Vulnerability and Threat Intelligence is distributing the database resource. 
+
+You may need to [register] (http://vfeed.io/pricing/) with the appropriate Plan in order to download the database.
 
 **CLI Usage:**
 <pre><code> python vfeedcli.py -u </code></pre>
