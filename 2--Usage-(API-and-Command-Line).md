@@ -1,6 +1,6 @@
-> Documentation version 0.6.8
+> Documentation version 0.6.9
 
-> Applied to API 0.6.8 and above (until otherwise noted)
+> Applied to API 0.6.9 and above (until otherwise noted)
 
 vFeed Framework consists of a python API library to either use as a module, called from your software or directly from command line. In addition to the library, a SQLite database that stores different mapping tables is also provided.
 
@@ -43,7 +43,7 @@ By downloading a zipped version of the master repository from this location >> [
 ### vFeed DB Vulnerability and Threat Intelligence Deployment
 vFeed DB is an SQLite database that stores the multiple mapping tables with the associated metadata. The database is a mandatory masterpiece of the vFeed framework.
 
-Since August 2016, [vFeed IO] (http://www.vfeed.io) The New established Provider for Vulnerability and Threat Intelligence is distributing the database resource. 
+Since August 2016, [vFeed IO] (http://vfeed.io) The New established Provider for Vulnerability and Threat Intelligence is distributing the database resource. 
 
 You may need to [register] (http://www.vfeed.io/pricing/) with the appropriate Plan in order to download the database. 
 
