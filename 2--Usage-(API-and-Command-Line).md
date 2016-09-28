@@ -28,7 +28,7 @@ In order to ensure a complete compliance with many services and tools that alrea
 * [The ArchAssault penetration testing distribution] (https://archassault.org/packages/archassault/any/vfeed-git/)
 * [PwnPad official ](http://pwnieexpress.com/products/pwnpad) and [Pwnpad Community] (http://www.toolswatch.org/2013/05/installing-my-own-pwnpad-community-for-fun-and-for-less-than-300/)
 
-> Nota: if you have succeeded to make vFeed running without trouble in other OSes than listed above, please let me know at ![](http://www.vfeed.io/wp-content/uploads/2016/09/support@vfeed.io_.png).
+> Nota: if you have succeeded to make vFeed running without trouble in other OSes than listed above, please let me know at ![](https://vfeed.io/wp-content/uploads/2016/09/support@vfeed.io_.png).
 
 ### API Installation
 
@@ -43,9 +43,9 @@ By downloading a zipped version of the master repository from this location >> [
 ### vFeed DB Vulnerability and Threat Intelligence Deployment
 vFeed DB is an SQLite database that stores the multiple mapping tables with the associated metadata. The database is a mandatory masterpiece of the vFeed framework.
 
-Since August 2016, [vFeed IO] (http://vfeed.io) The New established Provider for Vulnerability and Threat Intelligence is distributing the database resource. 
+Since August 2016, [vFeed IO] (https://vfeed.io) The New established Provider for Vulnerability and Threat Intelligence is distributing the database resource. 
 
-You may need to [register] (http://vfeed.io/pricing/) with the appropriate Plan in order to download the database. 
+You may need to [register] (https://vfeed.io/pricing/) with the appropriate Plan in order to download the database. 
 
 ### Invoking as API
 The `api_calls.py` demonstrates the ability to call a method, which will be querying the data from your own programs/scripts by importing the appropriate library. Let’s see how it operates through some examples.
