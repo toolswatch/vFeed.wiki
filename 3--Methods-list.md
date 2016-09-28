@@ -204,9 +204,9 @@ Search(cpe)
 </code></pre>
 
 ### Update:
-* update: This method is deprecated. Since August 2016, [vFeed IO] (http://vfeed.io) The new established provider for Vulnerability and Threat Intelligence is distributing the database resource. 
+* update: This method is deprecated. Since August 2016, [vFeed IO] (https://vfeed.io) The new established provider for Vulnerability and Threat Intelligence is distributing the database resource. 
 
-You may need to [register] (http://vfeed.io/pricing/) with the appropriate Plan in order to download the database.
+You may need to [register] (https://vfeed.io/pricing/) with the appropriate Plan in order to download the database.
 
 **CLI Usage:**
 <pre><code> python vfeedcli.py -u </code></pre>
