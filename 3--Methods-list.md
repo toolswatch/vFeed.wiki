@@ -1,6 +1,6 @@
-> Documentation version 0.6.9
+> Documentation version 0.7.0
 
-> Applied to version 0.6.9 and above (until otherwise noted)
+> Applied to version 0.7.0 and above (until otherwise noted)
 
 vFeed methods are invoked either by using the `vfeedcli.py` command line script or directly from your scripts or programs. From a simplicity perspective, the methods are categorized as following:
 
@@ -172,49 +172,46 @@ print export
 * search : the search method offers the capability to ferret for CVE, CPE, CWE and OVAL occurrences.
 
 **CLI Usage:**
-<pre><code> python vfeedcli.py -s cpe:/a:yokogawa </code></pre>
+<pre><code> python vfeedcli.py -s cpe cpe:/a:yokogawa </code></pre>
 
-<pre><code> python vfeedcli.py -s CVE-2014-0160 </code></pre>
+<pre><code> python vfeedcli.py -s cve CVE-2014-0160 </code></pre>
 
-<pre><code> python vfeedcli.py -s CWE-89 </code></pre>
+<pre><code> python vfeedcli.py -s cwe CWE-89 </code></pre>
 
-<pre><code> python vfeedcli.py -s oval:org.mitre.oval:def:17538</code></pre>
+<pre><code> python vfeedcli.py -s oval oval:org.mitre.oval:def:17538</code></pre>
 
-<pre><code> python vfeedcli.py -s "heartbleed" </code></pre>
+<pre><code> python vfeedcli.py -s text "heartbleed" </code></pre>
 
 **API Usage:**
 <pre><code>from lib.core.search import Search
 oval = "oval:org.mitre.oval:def:17538"
-Search(oval)
+print(Search(oval).oval()))
 </code></pre>
 
 <pre><code>from lib.core.search import Search
 cve = "CVE-2014-016"
-Search(cve)
+print(Search(cve).cve())
 </code></pre>
 
 <pre><code>from lib.core.search import Search
 cwe = "CWE-89"
-Search(cwe)
+print(Search(cwe).cwe())
 </code></pre>
 
 <pre><code>from lib.core.search import Search
 cpe = "cpe:/a:yokogawa:"
-Search(cpe)
+print(Search(cpe).cpe())
+</code></pre>
+
+<pre><code>from lib.core.search import Search
+txt = "default cred"
+print(Search(txt).text())
 </code></pre>
 
 ### Update:
 * update: This method is deprecated. Since August 2016, [vFeed IO] (https://vfeed.io) The new established provider for Vulnerability and Threat Intelligence is distributing the database resource. 
 
 You may need to [register] (https://vfeed.io/pricing/) with the appropriate Plan in order to download the database.
-
-**CLI Usage:**
-<pre><code> python vfeedcli.py -u </code></pre>
-
-**API Usage:**
-<pre><code>from lib.core.update import Update
-Update().update()
-</code></pre>
 
 ### Migrate:
 * migrate: Migrating the vFeed Database from SQLite to MongoDB. The Mongo Database installation and set up is not part of this documentation. Please refer to the official [guide](https://docs.mongodb.org/manual/installation/).
@@ -271,7 +268,6 @@ Methods related to Class: CveRef
 Methods related to Class: CveRisk
         |--> get_cvss
         |--> get_severity
-        |--> top_alert
 Methods related to Class: CveRules
         |--> get_snort
         |--> get_suricata
