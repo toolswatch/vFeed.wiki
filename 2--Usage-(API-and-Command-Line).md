@@ -1,6 +1,6 @@
-> Documentation version 0.6.9
+> Documentation version 0.7.0
 
-> Applied to API 0.6.9 and above (until otherwise noted)
+> Applied to API 0.7.0 and above (until otherwise noted)
 
 vFeed Framework consists of a python API library to either use as a module, called from your software or directly from command line. In addition to the library, a SQLite database that stores different mapping tables is also provided.
 
@@ -294,22 +294,26 @@ vFeed is easily integrated with pentesting labs environment such as Kali, Watobo
 
 Just run the `python vfeedcli.py -h` in your terminal. A simple help will quickly indicate how to use vFeed.
 
-<pre><code>usage: vfeedcli.py [-h] [-v] [-m Method CVE] [-e type CVE] [-s id]
-                   [--stats get_stats / get_latest] [-u] [--list] [--banner]
+<pre><code>usage: vfeedcli.py [-h] [-v] [-m method CVE] [-e json_dump CVE]
+                   [-s cve|cpe|cwe|oval|text entry] [-u]
+                   [--stats get_stats | get_latest] [--list] [--banner]
+                   [--migrate]
 
 optional arguments:
   -h, --help            show this help message and exit
-  -v, --version         show program's version number and exit
-  -m Method CVE, --method Method CVE
-                        Invoking multiple vFeed methods.
-  -e type CVE, --export type CVE
-                        Export to XML or JSON the CVE id
-  -s id, --search id    Search utility for CVE,CPE and CWE
-  --stats get_stats / get_latest
+  -v                    show program's version number and exit
+  -m method CVE, --method method CVE
+                        Invoking multiple vFeed built-in functions
+  -e json_dump CVE, --export json_dump CVE
+                        Export the JSON content
+  -s cve|cpe|cwe|oval|text entry, --search cve|cpe|cwe|oval|text entry
+                        Search for CVE,CPE,CWE, OVAL or free text
+  -u, --update          Update the database
+  --stats get_stats | get_latest
                         View the vFeed Database statistics
-  -u, --update          Update the vulnerability database
-  --list                Enumerate the list of available methods
-  --banner              Print vFeed banner
+  --list                Enumerate the list of available built-in functions
+  --banner              Print the banner
+  --migrate             Migration to MongoDB
 </code></pre>
 
 ##### Calling get_cve() from command-line
@@ -475,212 +479,496 @@ JSON output:
 
 The search class has been introduced with the version 0.5.0 and updated with 0.6.0. It uses basic search techniques but looks very promising especially when it comes to digging into CPEs information. In fact, this class will evolve into a more decent API with support of more methods.
 
-For now, it could be useful to search for CPEs, CVE, CWE, OVAL and free text. One more thing, you need to be familiar with the CPE (Common Platform Enumeration), CWE (Common Weakness Enumeration) and OVAL (Open Vulnerability Assessment Language) syntaxes. If you are not, it's never late to learn something new.
+For now, it could be useful to search for CVE, CPE, CWE, OVAL and free text. One more thing, you need to be familiar with the CPE (Common Platform Enumeration), CWE (Common Weakness Enumeration) and OVAL (Open Vulnerability Assessment Language) syntaxes. If you are not, it's never late to learn something new.
 
-<pre><code> python vfeedcli.py -s CVE-2013-1347
+With API 0.7.0, the search function has been upgraded to accept 2 arguments (keys and entry) and to return the result as JSON content. 
+The available keys are: cve, cpe, oval, cwe and text.
+
+<pre><code> python vfeedcli.py -s cve CVE-2013-1347
 </code></pre>
 
- <pre><code>[+] Querying information for CVE-2013-1347 ...
-Microsoft Internet Explorer 8 does not properly handle objects in memory, which allows remote attackers to execute arbitrary code by accessing an object that (1) was not properly allocated or (2) is deleted, as exploited in the wild in May 2013.
-
-[?] Hint 
-Try:
- `vfeedcli.py --method get_cve CVE-2013-1347` 
-or
- `vfeedcli.py --export json_dump CVE-2013-1347`
+ <pre><code>[
+  {
+    "summary": "Microsoft Internet Explorer 8 does not properly handle objects in memory, which allows remote attackers to execute arbitrary code by accessing an object that (1) was not properly allocated or (2) is deleted, as exploited in the wild in May 2013.", 
+    "exploits": {
+      "metasploit": [
+        {
+          "id": "ie_cgenericelement_uaf.rb", 
+          "file": "metasploit-framework/modules/exploits/windows/browser/ie_cgenericelement_uaf.rb", 
+          "title": "MS13-038 Microsoft Internet Explorer CGenericElement Object Use-After-Free Vulnerability"
+        }
+      ], 
+      "exploitdb": [
+        {
+          "url": "http://www.exploit-db.com/exploits/25294", 
+          "id": 25294, 
+          "file": ""
+        }
+      ]
+    }, 
+    "id": "CVE-2013-1347", 
+    "modified": "2013-12-30T23:22:23.870-05:00", 
+    "published": "2013-05-05T07:07:00.527-04:00"
+  }
+]
 </code></pre>
 
-As shown above, the method returns CVE information. As a matter of fact, the `get_cve` may give the same level of information. As for myself, i would prefer to export the CVE into the vFeed JSON (or XML under review) format.
+As shown above, the method returns a JSON content with CVE information. Since API 0.7.0, the result may contain reference to exploits. I intentionally included the exploits trigger to focus your attention on the exploitable CVEs. 
 
-Now let's see how we can leverage the search to get CPEs information. For this first example, i choose an Industrial Switch RuggedCom. The CPEs for Ruggedcom switches maybe look like `cpe:/o:ruggedcom` or `cpe:/o:siemens:ruggedcom_rugged_operating_system`. Let's say your are facing a RuggedCom switch during a pentesting. Here where the search class comes into play. Let's start with the first CPE.
+Now let's see how we can leverage the search to get CPEs information. For this first example, i choose an industrial switch RuggedCom The CPEs for Ruggedcom switches maybe look like `cpe:/o:ruggedcom` or `cpe:/o:siemens:ruggedcom_rugged_operating_system`. Let's say your are facing a RuggedCom switch during a pentesting assignment. Here where the search class comes into play. Let's start with the first CPE.
 
-<pre><code> python vfeedcli.py --search cpe:/o:ruggedcom
+<pre><code> python vfeedcli.py --search -s cpe cpe:/o:ruggedcom
 </code></pre>
 
-<pre><code>[+] Gathering information ... 
-        [+] cpe:/o:ruggedcom:ros:3.9
-                |-> CVE-2012-1803
-                        [!] Metasploit exploit found.
-                        [!] Exploit-DB PoC found.
-        [+] cpe:/o:ruggedcom:ros:3.8
-                |-> CVE-2012-1803
-                        [!] Metasploit exploit found.
-                        [!] Exploit-DB PoC found.
-        [+] cpe:/o:ruggedcom:ros:3.7
-                |-> CVE-2012-1803
-                        [!] Metasploit exploit found.
-                        [!] Exploit-DB PoC found.
-        [+] cpe:/o:ruggedcom:ros:3.3
-                |-> CVE-2012-1803
-                        [!] Metasploit exploit found.
-                        [!] Exploit-DB PoC found.
-        [+] cpe:/o:ruggedcom:ros:3.2
-                |-> CVE-2012-1803
-                        [!] Metasploit exploit found.
-                        [!] Exploit-DB PoC found.
-                |-> CVE-2012-2441
-        [+] cpe:/o:ruggedcom:ros:3.10
-                |-> CVE-2012-1803
-                        [!] Metasploit exploit found.
-                        [!] Exploit-DB PoC found.
-[+] Printing search statistics for cpe:/o:ruggedcom
-         [-] Total Unique CVEs        [2] 
-         [-] Total Found CPEs         [6] 
+<pre><code>[
+  {
+    "cpe:/o:ruggedcom:ros:3.9": {
+      "vulnerability": [
+        "CVE-2012-1803"
+      ], 
+      "exploits": {
+        "metasploit": [
+          [
+            {
+              "id": "telnet_ruggedcom.rb", 
+              "file": "metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb", 
+              "title": "RuggedCom Telnet Password Generator"
+            }
+          ]
+        ]
+      }
+    }
+  }, 
+  {
+    "cpe:/o:ruggedcom:ros:3.8": {
+      "vulnerability": [
+        "CVE-2012-1803"
+      ], 
+      "exploits": {
+        "metasploit": [
+          [
+            {
+              "id": "telnet_ruggedcom.rb", 
+              "file": "metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb", 
+              "title": "RuggedCom Telnet Password Generator"
+            }
+          ]
+        ]
+      }
+    }
+  }, 
+  {
+    "cpe:/o:ruggedcom:ros:3.7": {
+      "vulnerability": [
+        "CVE-2012-1803"
+      ], 
+      "exploits": {
+        "metasploit": [
+          [
+            {
+              "id": "telnet_ruggedcom.rb", 
+              "file": "metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb", 
+              "title": "RuggedCom Telnet Password Generator"
+            }
+          ]
+        ]
+      }
+    }
+  }, 
+  {
+    "cpe:/o:ruggedcom:ros:3.3": {
+      "vulnerability": [
+        "CVE-2012-1803"
+      ], 
+      "exploits": {
+        "metasploit": [
+          [
+            {
+              "id": "telnet_ruggedcom.rb", 
+              "file": "metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb", 
+              "title": "RuggedCom Telnet Password Generator"
+            }
+          ]
+        ]
+      }
+    }
+  }, 
+  {
+    "cpe:/o:ruggedcom:ros:3.2": {
+      "vulnerability": [
+        "CVE-2012-1803", 
+        "CVE-2012-2441"
+      ], 
+      "exploits": {
+        "metasploit": [
+          [
+            {
+              "id": "telnet_ruggedcom.rb", 
+              "file": "metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb", 
+              "title": "RuggedCom Telnet Password Generator"
+            }
+          ]
+        ]
+      }
+    }
+  }, 
+  {
+    "cpe:/o:ruggedcom:ros:3.10": {
+      "vulnerability": [
+        "CVE-2012-1803"
+      ], 
+      "exploits": {
+        "metasploit": [
+          [
+            {
+              "id": "telnet_ruggedcom.rb", 
+              "file": "metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb", 
+              "title": "RuggedCom Telnet Password Generator"
+            }
+          ]
+        ]
+      }
+    }
+  }
+]
 </code></pre>
 
-Bingo. Let's see what it says. First, the method will gather all CPEs that looks like the input. In SQLite query language, it means i used the like statement. Then, it displays few stats (the total unique CVEs and CPEs)
+Bingo. Let's see what it says. First, the method returns JSON content bundled with all CPEs that looks like the input. In SQLite query language, it means i used the like statement.
 
 But still, the search enumerates the 6 found CPEs which are: 
+* cpe:/o:ruggedcom:ros:3.10
 * cpe:/o:ruggedcom:ros:3.9
 * cpe:/o:ruggedcom:ros:3.8
 * cpe:/o:ruggedcom:ros:3.7
 * cpe:/o:ruggedcom:ros:3.3
 * cpe:/o:ruggedcom:ros:3.2
-* cpe:/o:ruggedcom:ros:3.10
 
-and identifies 2 unique CVEs 
+And identifies 2 unique CVEs 
 * CVE-2012-1803 
 * CVE-2012-2441
 
-The best part here is we know there are some exploits we can levegare to break into the RuggedCom switch if it fits the version you found during your engagement. Again to gather more information, we will use the other methods that come with vFeed such as:
-
-<pre><code> python vfeedcli.py -m get_msf CVE-2012-1803 
-</code></pre>
-
-<pre><code>[
-    {
-        "file": "metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb", 
-        "id": "telnet_ruggedcom.rb", 
-        "title": "RuggedCom Telnet Password Generator"
-    }
-]
-</code></pre>
-
-Et voila, you know what exploit you can use `metasploit-framework/modules/auxiliary/scanner/telnet/telnet_ruggedcom.rb`
+The best part here is we know there are few exploits we can levegare to break into the RuggedCom switch if it fits the version you found during your engagement. This search results shows how it is easy to link between CPE, CVE and Metasploit information. 
 
 Beautiful isnt it ?
 
-Now let's try one of the favorite social engineering attacks: Crafting a malicious PDF. During an engagement, your customer may allow you to use SE techniques to test for the awareness maturity level. And you found out by some means that they are using Adobe Reader 8.1.x (seems old but it happens trust me)
+Now let's try one of the favorite social engineering attacks: Crafting a malicious PDF. During an engagement, your customer may allow you to use SE techniques to test for the awareness maturity level. And you found out by some means that they are using Adobe Reader 8.1.x.
 
 <pre><code> python vfeedcli.py --search CPE:/a:adobe:acrobat:8.1.2
 </code></pre>
 
-<pre><code> [+] Gathering information ... 
-        [+] cpe:/a:adobe:acrobat:8.1.2:unknown:standard
-                |-> CVE-2008-4812
-                |-> CVE-2008-4813
-                |-> CVE-2008-4814
-                |-> CVE-2008-4815
-                |-> CVE-2008-4816
-                |-> CVE-2008-4817
-        [+] cpe:/a:adobe:acrobat:8.1.2:unknown:professional
-                |-> CVE-2008-4812
-                |-> CVE-2008-4813
-                |-> CVE-2008-4814
-                |-> CVE-2008-4815
-                |-> CVE-2008-4816
-                |-> CVE-2008-4817
-        [+] cpe:/a:adobe:acrobat:8.1.2:unknown:3d
-.... SNIP
-        [+] cpe:/a:adobe:acrobat:8.1.2
-                |-> CVE-2008-2992
-                        [!] Metasploit exploit found.
-                        [!] Exploit-DB PoC found.
-                |-> CVE-2009-0193
-                |-> CVE-2009-0198
-                |-> CVE-2009-0927
-                        [!] Metasploit exploit found.
-                        [!] Exploit-DB PoC found.
-.... SNIP
-[+] Printing search statistics for cpe:/a:adobe:acrobat:8.1.2
-         [-] Total Unique CVEs        [166] 
-         [-] Total Found CPEs         [7] 
-</code></pre>
-
-Let's target the `cpe:/a:adobe:acrobat:8.1.2`. The CVE-2008-2992 and CVE-2009-0927 look just fine since both have metasploit exploits. Leveraging the vFeed methods `get_cve` and `get_msf`, you'll learn that they are suitable to craft a malicious pdf.
- 
-<pre><code> python vfeedcli.py -m get_cve CVE-2008-2992</code></pre>
-
-<pre><code>[
-    {
-        "url": "http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-2992", 
-        "summary": "Stack-based buffer overflow in Adobe Acrobat and Reader 8.1.2 and earlier allows remote attackers to execute arbitrary code via a PDF file that calls the util.printf JavaScript function with a crafted format string argument, a related issue to CVE-2008-1104.", 
-        "id": "CVE-2008-2992", 
-        "modified": "2013-08-27T02:03:01.633-04:00", 
-        "published": "2008-11-04T13:29:47.667-05:00"
+<pre><code> [
+  {
+    "cpe:/a:adobe:acrobat:8.1.2:unknown:standard": {
+      "vulnerability": [
+        "CVE-2008-4812", 
+        "CVE-2008-4813", 
+        "CVE-2008-4814", 
+        "CVE-2008-4815", 
+        "CVE-2008-4816", 
+        "CVE-2008-4817"
+      ], 
+      "exploits": {
+        "metasploit": []
+      }
     }
+  }, 
+  {
+    "cpe:/a:adobe:acrobat:8.1.2:unknown:professional": {
+      "vulnerability": [
+        "CVE-2008-4812", 
+        "CVE-2008-4813", 
+        "CVE-2008-4814", 
+        "CVE-2008-4815", 
+        "CVE-2008-4816", 
+        "CVE-2008-4817"
+      ], 
+      "exploits": {
+        "metasploit": []
+      }
+    }
+  }, 
+................ SNIP ................
+  {
+    "cpe:/a:adobe:acrobat:8.1.2": {
+      "vulnerability": [
+        "CVE-2008-2992", 
+        "CVE-2009-0193", 
+        "CVE-2009-0198", 
+        "CVE-2009-0509", 
+        "CVE-2009-0510", 
+        "CVE-2009-0511", 
+        "CVE-2009-0512", 
+        "CVE-2009-0658", 
+        "CVE-2009-0888", 
+        "CVE-2009-0889", 
+        "CVE-2009-0927", 
+        "CVE-2009-0928", 
+        "CVE-2009-1061", 
+        "CVE-2009-1855", 
+        "CVE-2009-1856", 
+        "CVE-2009-1857", 
+        "CVE-2009-1858", 
+        "CVE-2009-1859", 
+        "CVE-2009-1861", 
+        "CVE-2009-2028", 
+        "CVE-2009-2979", 
+        "CVE-2009-2980", 
+        "CVE-2009-2981", 
+        "CVE-2009-2982", 
+        "CVE-2009-2983", 
+        "CVE-2009-2984", 
+        "CVE-2009-2985", 
+        "CVE-2009-2986", 
+        "CVE-2009-2987", 
+        "CVE-2009-2988", 
+        "CVE-2009-2989", 
+        "CVE-2009-2990", 
+        "CVE-2009-2991", 
+        "CVE-2009-2992", 
+        "CVE-2009-2993", 
+        "CVE-2009-2994", 
+        "CVE-2009-2995", 
+        "CVE-2009-2996", 
+        "CVE-2009-2997", 
+        "CVE-2009-2998", 
+        "CVE-2009-3431", 
+        "CVE-2009-3458", 
+        "CVE-2009-3459", 
+        "CVE-2009-3460", 
+        "CVE-2009-3462", 
+        "CVE-2009-3953", 
+        "CVE-2009-3954", 
+        "CVE-2009-3955", 
+        "CVE-2009-3956", 
+        "CVE-2009-3957", 
+        "CVE-2009-3958", 
+        "CVE-2009-3959", 
+        "CVE-2009-4324", 
+        "CVE-2010-0186", 
+        "CVE-2010-0190", 
+        "CVE-2010-0191", 
+        "CVE-2010-0192", 
+        "CVE-2010-0193", 
+        "CVE-2010-0194", 
+        "CVE-2010-0195", 
+        "CVE-2010-0196", 
+        "CVE-2010-0197", 
+        "CVE-2010-0198", 
+        "CVE-2010-0199", 
+        "CVE-2010-0201", 
+        "CVE-2010-0202", 
+        "CVE-2010-0203", 
+        "CVE-2010-0204", 
+        "CVE-2010-1278", 
+        "CVE-2010-1285", 
+        "CVE-2010-1295", 
+        "CVE-2010-2168", 
+        "CVE-2010-2201", 
+        "CVE-2010-2202", 
+        "CVE-2010-2204", 
+        "CVE-2010-2205", 
+        "CVE-2010-2206", 
+        "CVE-2010-2207", 
+        "CVE-2010-2208", 
+        "CVE-2010-2209", 
+        "CVE-2010-2210", 
+        "CVE-2010-2211", 
+        "CVE-2010-2212", 
+        "CVE-2010-2883", 
+        "CVE-2010-2884", 
+        "CVE-2010-2888", 
+        "CVE-2010-2889", 
+        "CVE-2010-2890", 
+        "CVE-2010-3619", 
+        "CVE-2010-3620", 
+        "CVE-2010-3621", 
+        "CVE-2010-3622", 
+        "CVE-2010-3623", 
+        "CVE-2010-3624", 
+        "CVE-2010-3625", 
+        "CVE-2010-3626", 
+        "CVE-2010-3627", 
+        "CVE-2010-3628", 
+        "CVE-2010-3629", 
+        "CVE-2010-3630", 
+        "CVE-2010-3631", 
+        "CVE-2010-3632", 
+        "CVE-2010-3656", 
+        "CVE-2010-3657", 
+        "CVE-2010-3658", 
+        "CVE-2010-4091", 
+        "CVE-2011-0562", 
+        "CVE-2011-0563", 
+        "CVE-2011-0564", 
+        "CVE-2011-0565", 
+        "CVE-2011-0566", 
+        "CVE-2011-0567", 
+        "CVE-2011-0568", 
+        "CVE-2011-0570", 
+        "CVE-2011-0585", 
+        "CVE-2011-0586", 
+        "CVE-2011-0587", 
+        "CVE-2011-0588", 
+        "CVE-2011-0589", 
+        "CVE-2011-0590", 
+        "CVE-2011-0591", 
+        "CVE-2011-0592", 
+        "CVE-2011-0593", 
+        "CVE-2011-0594", 
+        "CVE-2011-0595", 
+        "CVE-2011-0596", 
+        "CVE-2011-0598", 
+        "CVE-2011-0599", 
+        "CVE-2011-0600", 
+        "CVE-2011-0602", 
+        "CVE-2011-0603", 
+        "CVE-2011-0604", 
+        "CVE-2011-0605", 
+        "CVE-2011-0606", 
+        "CVE-2011-2094", 
+        "CVE-2011-2095", 
+        "CVE-2011-2096", 
+        "CVE-2011-2097", 
+        "CVE-2011-2098", 
+        "CVE-2011-2099", 
+        "CVE-2011-2100", 
+        "CVE-2011-2101", 
+        "CVE-2011-2103", 
+        "CVE-2011-2104", 
+        "CVE-2011-2105", 
+        "CVE-2011-2106", 
+        "CVE-2011-2431", 
+        "CVE-2011-2432", 
+        "CVE-2011-2433", 
+        "CVE-2011-2434", 
+        "CVE-2011-2435", 
+        "CVE-2011-2436", 
+        "CVE-2011-2437", 
+        "CVE-2011-2438", 
+        "CVE-2011-2439", 
+        "CVE-2011-2440", 
+        "CVE-2011-2441", 
+        "CVE-2011-2442", 
+        "CVE-2011-2462"
+      ], 
+      "exploits": {
+        "metasploit": [
+          [
+            {
+              "id": "adobe_utilprintf.rb", 
+              "file": "metasploit-framework/modules/exploits/windows/browser/adobe_utilprintf.rb", 
+              "title": "Adobe util.printf() Buffer Overflow"
+            }
+          ], 
+          [
+            {
+              "id": "adobe_geticon.rb", 
+              "file": "metasploit-framework/modules/exploits/windows/browser/adobe_geticon.rb", 
+              "title": "Adobe Collab.getIcon() Buffer Overflow"
+            }
+          ], 
+          [
+            {
+              "id": "adobe_u3d_meshcont.rb", 
+              "file": "metasploit-framework/modules/exploits/multi/fileformat/adobe_u3d_meshcont.rb", 
+              "title": "Adobe U3D CLODProgressiveMeshDeclaration Array Overrun"
+            }
+          ], 
+          [
+            {
+              "id": "adobe_flatedecode_predictor02.rb", 
+              "file": "metasploit-framework/modules/exploits/windows/browser/adobe_flatedecode_predictor02.rb", 
+              "title": "Adobe FlateDecode Stream Predictor 02 Integer Overflow"
+            }
+          ], 
+          [
+            {
+              "id": "adobe_u3d_meshdecl.rb", 
+              "file": "metasploit-framework/modules/exploits/windows/fileformat/adobe_u3d_meshdecl.rb", 
+              "title": "Adobe U3D CLODProgressiveMeshDeclaration Array Overrun"
+            }
+          ], 
+          [
+            {
+              "id": "adobe_media_newplayer.rb", 
+              "file": "metasploit-framework/modules/exploits/windows/browser/adobe_media_newplayer.rb", 
+              "title": "Adobe Doc.media.newPlayer Use After Free Vulnerability"
+            }
+          ], 
+          [
+            {
+              "id": "adobe_cooltype_sing.rb", 
+              "file": "metasploit-framework/modules/exploits/windows/browser/adobe_cooltype_sing.rb", 
+              "title": "Adobe CoolType SING Table uniqueName Stack Buffer Overflow"
+            }
+          ], 
+          [
+            {
+              "id": "adobe_reader_u3d.rb", 
+              "file": "metasploit-framework/modules/exploits/windows/fileformat/adobe_reader_u3d.rb", 
+              "title": "Adobe Reader U3D Memory Corruption Vulnerability"
+            }
+          ]
+        ]
+      }
+    }
+  }
 ]
 </code></pre>
 
-and
-
-<pre><code>python vfeedcli.py -m get_msf CVE-2008-2992</code></pre>
-
-<pre><code>[
-    {
-        "file": "metasploit-framework/modules/exploits/windows/fileformat/adobe_utilprintf.rb", 
-        "id": "adobe_utilprintf.rb", 
-        "title": "Adobe util.printf() Buffer Overflow"
-    }
-]
-</code></pre>
-
- 
-<pre><code>python vfeedcli.py -m get_msf CVE-2009-0927</code></pre>
-
-<pre><code>[
-    {
-        "file": "metasploit-framework/modules/exploits/windows/fileformat/adobe_geticon.rb", 
-        "id": "adobe_geticon.rb", 
-        "title": "Adobe Collab.getIcon() Buffer Overflow"
-    }
-]
-</code></pre>
+Let's target the `cpe:/a:adobe:acrobat:8.1.2`. The search a bunch of CVEs with their associated metasploit exploits. Basically, you have everything to craft your attack. 
 
 The search class offers as well the ability to ferret out for OVAL ids. Here is an example:
 
-<pre><code>python vfeedcli.py -s oval:org.mitre.oval:def:17538</code></pre>
+<pre><code>python vfeedcli.py -s oval oval:org.mitre.oval:def:17538</code></pre>
 
-<pre><code>[+] Gathering information ... 
-        [+] oval:org.mitre.oval:def:17538
-                |-> CVE-2008-2376
-                |-> CVE-2008-3443
-                |-> CVE-2008-3655
-                |-> CVE-2008-3656
-                        [!] Metasploit exploit found.
-                |-> CVE-2008-3657
-                |-> CVE-2008-3790
-                |-> CVE-2008-1447
-                        [!] Metasploit exploit found.
-                        [!] Exploit-DB PoC found.
-                |-> CVE-2008-3905
-[+] Printing search statistics for oval:org.mitre.oval:def:17538
-         [-] Total Unique CVEs        [8] 
-         [-] Total Found OVAL         [1] 
+<pre><code>[
+  {
+    "oval:org.mitre.oval:def:17538": {
+      "vulnerability": [
+        "CVE-2008-2376", 
+        "CVE-2008-3443", 
+        "CVE-2008-3655", 
+        "CVE-2008-3656", 
+        "CVE-2008-3657", 
+        "CVE-2008-3790", 
+        "CVE-2008-1447", 
+        "CVE-2008-3905"
+      ]
+    }
+  }
+] 
 </code></pre>
-
-I intentionally included the exploits trigger to focus your attention on the exploitable CVEs. This search results shows how it is easy to link between OVAL, CVE and Metasploit (or Exploit-DB) information. 
 
 Let's leverage now the search method and look for vulnerabilities with default passwords.
 
-<pre><code>python vfeedcli.py -s "default password"</code></pre>
+<pre><code>python vfeedcli.py -s text "default password"</code></pre>
 
 The result will be such as:
 
-<pre><code>[+] Querying information for default password ...
-|-> CVE-2015-1842: The puppet manifests in the Red Hat openstack-puppet-modules package before 2014.2.13-2 uses a default password of CHANGEME for the pcsd daemon, which allows remote attackers to execute arbitrary shell commands via unspecified vectors.
+<pre><code>[
+  {
+    "default password": {
+      "vulnerability": [
+        "CVE-2016-6530 : Dentsply Sirona (formerly Schick) CDR Dicom 5 and earlier has default passwords for the sa and cdr accounts, which allows remote attackers to obtain administrative access by leveraging knowledge of these passwords.", 
+        "CVE-2016-2331 : The web interface on SysLINK SL-1000 Machine-to-Machine (M2M) Modular Gateway devices with firmware before 01A.8 has a default password, which makes it easier for remote attackers to obtain access via unspecified vectors.", 
+        "CVE-2016-2286 : Moxa MiiNePort_E1_4641 devices with firmware 1.1.10 Build 09120714, MiiNePort_E1_7080 devices with firmware 1.1.10 Build 09120714, MiiNePort_E2_1242 devices with firmware 1.1 Build 10080614, MiiNePort_E2_4561 devices with firmware 1.1 Build 10080614, and MiiNePort E3 devices with firmware 1.0 Build 11071409 have a blank default password, which allows remote attackers to obtain access via unspecified vectors.", 
+        "CVE-2016-0930 : Pivotal Cloud Foundry (PCF) Ops Manager before 1.6.19 and 1.7.x before 1.7.10, when vCloud or vSphere is used, has a default password for compilation VMs, which allows remote attackers to obtain SSH access by connecting within an installation-time period during which these VMs exist.", 
+        "CVE-2015-8611 : BIG-IP LTM, AAM, AFM, Analytics, APM, ASM, DNS, Link Controller, and PEM 12.0.0 before HF1 on the 2000, 4000, 5000, 7000, and 10000 platforms do not properly sync passwords with the Always-On Management (AOM) subsystem, which might allow remote attackers to obtain login access to AOM via an (1) expired or (2) default password.", 
+        "CVE-2015-7856 : OpenNMS has a default password of rtc for the rtc account, which makes it easier for remote attackers to obtain access by leveraging knowledge of the credentials.", 
 
-|-> CVE-2015-0924: Ceragon FiberAir IP-10 bridges have a default password for the root account, which makes it easier for remote attackers to obtain access via a (1) HTTP, (2) SSH, (3) TELNET, or (4) CLI session.
+ ....... SNIP ........
 
-|-> CVE-2015-0529: EMC PowerPath Virtual Appliance (aka vApp) before 2.0 has default passwords for the (1) emcupdate and (2) svcuser accounts, which makes it easier for remote attackers to obtain potentially sensitive information via a login session.
+        "CVE-2001-1424 : Alcatel Speed Touch ADSL modem running firmware KHDSAA.108, KHDSAA.132, KHDSBA.133, and KHDSAA.134 has a blank default password, which allows remote attackers to gain unauthorized access.", 
+        "CVE-2001-0645 : Symantec/AXENT NetProwler 3.5.x contains several default passwords, which could allow remote attackers to (1) access to the management tier via the \"admin\" password, or (2) connect to a MySQL ODBC from the management tier using a blank password.", 
+        "CVE-2000-0109 : The mcsp Client Site Processor system (MultiCSP) in Standard and Poor s ComStock is installed with several accounts that have no passwords or easily guessable default passwords.", 
+        "CVE-2000-0038 : glFtpD includes a default glftpd user account with a default password and a UID of 0.", 
+        "CVE-1999-1355 : BMC Patrol component, when installed with Compaq Insight Management Agent 4.23 and earlier, or Management Agents for Servers 4.40 and earlier, creates a PFCUser account with a default password and potentially dangerous privileges.", 
+        "CVE-1999-0954 : WWWBoard has a default username and default password.", 
+        "CVE-1999-0677 : The WebRamp web administration utility has a default password."
+      ]
+    }
+  }
+]
 
-|-> CVE-2014-9406: ARRIS Touchstone TG862G/CT Telephony Gateway with firmware 7.6.59S.CT and earlier has a default password of password for the admin account, which makes it easier for remote attackers to obtain access via a request to home_loggedout.php.
-....... SNIP
-|-> CVE-1999-1355: BMC Patrol component, when installed with Compaq Insight Management Agent 4.23 and earlier, or Management Agents for Servers 4.40 and earlier, creates a PFCUser account with a default password and potentially dangerous privileges.
-
-|-> CVE-1999-0954: WWWBoard has a default username and default password.
-
-|-> CVE-1999-0677: The WebRamp web administration utility has a default password.
-</code></pre>
-
- 
+</code></pre> 
