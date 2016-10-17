@@ -77,7 +77,7 @@ print cvss
 
 <pre><code>from lib.core.methods.risk import CveRisk
 cve = "CVE-2014-0160"
-severity = CveRisk(cve).get_cvss()
+severity = CveRisk(cve).get_severity()
 print severity
 </code></pre>
 
