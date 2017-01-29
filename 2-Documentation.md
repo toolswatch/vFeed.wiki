@@ -1,1 +1,1 @@
-### Documentation has now a dedicated [page](https://vfeed.com/docs)
+### Documentation has now a dedicated [page](https://vfeed.io/docs)
