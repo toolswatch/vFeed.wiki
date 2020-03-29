@@ -1,1 +1,1 @@
-### Documentation has now a dedicated [page](https://vfeed.io/docs)
+### Documentation has now a dedicated [page](https://github.com/vfeedio/pyvfeed/wiki)
